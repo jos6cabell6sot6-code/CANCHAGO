@@ -1,0 +1,254 @@
+/* ========== ADMIN RESERVAS CSS ========== */
+.reservas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.reservas-filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    color: #ccc;
+    font-size: 0.85rem;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 8px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    outline: none;
+    border-color: #0ff;
+}
+
+.reservas-table-container {
+    background: rgba(20, 30, 55, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    overflow-x: auto;
+}
+
+.reservas-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.reservas-table th,
+.reservas-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.reservas-table th {
+    color: #0ff;
+    font-weight: 600;
+}
+
+.reservas-table tr:hover {
+    background: rgba(0, 255, 255, 0.05);
+}
+
+.reserva-cliente {
+    display: flex;
+    flex-direction: column;
+}
+
+.reserva-cliente .nombre {
+    font-weight: 500;
+}
+
+.reserva-cliente .email {
+    font-size: 0.7rem;
+    color: #aaa;
+}
+
+.reserva-cancha {
+    font-weight: 500;
+}
+
+.reserva-cancha .tipo {
+    font-size: 0.7rem;
+    color: #0ff;
+}
+
+.reserva-fecha {
+    font-size: 0.85rem;
+}
+
+.reserva-horario {
+    font-size: 0.85rem;
+}
+
+.reserva-monto {
+    font-weight: 600;
+    color: #0ff;
+}
+
+.badge-estado-reserva {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-estado-reserva.pendiente {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.badge-estado-reserva.confirmada {
+    background: rgba(0, 123, 255, 0.2);
+    color: #007bff;
+}
+
+.badge-estado-reserva.pagada {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+}
+
+.badge-estado-reserva.cancelada {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+}
+
+.badge-estado-reserva.completada {
+    background: rgba(23, 162, 184, 0.2);
+    color: #17a2b8;
+}
+
+.reserva-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.reserva-actions select {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.reserva-actions select:hover {
+    border-color: #0ff;
+}
+
+.reserva-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.reserva-actions button:hover {
+    transform: scale(1.1);
+}
+
+.btn-view-reserva {
+    color: #0ff;
+}
+
+.btn-edit-reserva {
+    color: #ffc107;
+}
+
+.btn-delete-reserva {
+    color: #dc3545;
+}
+
+.reservas-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.summary-info {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.summary-item i {
+    color: #0ff;
+}
+
+.summary-item span {
+    color: #aaa;
+}
+
+.summary-total {
+    font-weight: 600;
+    color: #0ff;
+}
+
+.reservas-pagination {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .reservas-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .reservas-filters {
+        flex-direction: column;
+    }
+    
+    .filter-group {
+        flex-wrap: wrap;
+    }
+    
+    .reservas-summary {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .summary-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

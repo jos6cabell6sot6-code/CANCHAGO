@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Admin - Reservas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-futbol"></i>
+                <h3>SportReserve</h3>
+                <p>Panel Admin</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a th:href="@{/admin/usuarios}"><i class="fas fa-users"></i> Usuarios</a></li>
+                    <li><a th:href="@{/admin/canchas}"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+                    <li><a th:href="@{/admin/reservas}" class="active"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+                    <li><a th:href="@{/admin/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+                    <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1><i class="fas fa-calendar-check"></i> Gestión de Reservas</h1>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <div class="admin-table-container">
+                <div class="table-header">
+                    <h3>Lista de Reservas</h3>
+                    <div class="table-filters">
+                        <select id="filtroEstado">
+                            <option value="todos">Todos los estados</option>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="CONFIRMADA">Confirmada</option>
+                            <option value="PAGADA">Pagada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                            <option value="COMPLETADA">Completada</option>
+                        </select>
+                    </div>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Cancha</th>
+                            <th>Fecha</th>
+                            <th>Horario</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="reserva : ${reservas}" th:attr="data-estado=${reserva.estado}">
+                            <td th:text="${reserva.id}">1</td>
+                            <td th:text="${reserva.usuario.nombres} + ' ' + ${reserva.usuario.apellidos}">Cliente</td>
+                            <td th:text="${reserva.cancha.nombre}">Cancha</td>
+                            <td th:text="${#temporals.format(reserva.fechaReserva, 'dd/MM/yyyy')}">Fecha</td>
+                            <td th:text="${reserva.horaInicio} + ' - ' + ${reserva.horaFin}">Horario</td>
+                            <td>S/ <span th:text="${reserva.montoTotal}">0</span></td>
+                            <td>
+                                <span class="badge-estado-reserva" th:class="${reserva.estado}" th:text="${reserva.estado}">
+                                    PENDIENTE
+                                </span>
+                            </td>
+                            <td class="acciones">
+                                <form th:action="@{/admin/reservas/estado/} + ${reserva.id}" method="post" style="display: inline;">
+                                    <select name="estado" onchange="this.form.submit()" class="select-estado">
+                                        <option value="PENDIENTE" th:selected="${reserva.estado == 'PENDIENTE'}">Pendiente</option>
+                                        <option value="CONFIRMADA" th:selected="${reserva.estado == 'CONFIRMADA'}">Confirmada</option>
+                                        <option value="PAGADA" th:selected="${reserva.estado == 'PAGADA'}">Pagada</option>
+                                        <option value="CANCELADA" th:selected="${reserva.estado == 'CANCELADA'}">Cancelada</option>
+                                        <option value="COMPLETADA" th:selected="${reserva.estado == 'COMPLETADA'}">Completada</option>
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const filtroEstado = document.getElementById('filtroEstado');
+        filtroEstado?.addEventListener('change', function() {
+            const estado = this.value;
+            const rows = document.querySelectorAll('.admin-table tbody tr');
+            rows.forEach(row => {
+                if (estado === 'todos') {
+                    row.style.display = '';
+                } else {
+                    const rowEstado = row.getAttribute('data-estado');
+                    row.style.display = rowEstado === estado ? '' : 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

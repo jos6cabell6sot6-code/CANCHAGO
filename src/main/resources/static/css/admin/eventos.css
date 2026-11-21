@@ -1,0 +1,246 @@
+/* ========== ADMIN EVENTOS CSS ========== */
+.eventos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.eventos-filters {
+    display: flex;
+    gap: 1rem;
+}
+
+.filter-select {
+    padding: 8px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #0ff;
+}
+
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.evento-admin-card {
+    background: rgba(20, 30, 55, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.evento-admin-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 255, 255, 0.1);
+}
+
+.evento-admin-img {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.evento-admin-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.evento-admin-card:hover .evento-admin-img img {
+    transform: scale(1.1);
+}
+
+.evento-admin-status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.evento-admin-status.proximo {
+    background: rgba(0, 255, 255, 0.9);
+    color: #000;
+}
+
+.evento-admin-status.en_curso {
+    background: rgba(40, 167, 69, 0.9);
+    color: white;
+}
+
+.evento-admin-status.finalizado {
+    background: rgba(108, 117, 125, 0.9);
+    color: white;
+}
+
+.evento-admin-status.cancelado {
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+}
+
+.evento-admin-info {
+    padding: 1.2rem;
+}
+
+.evento-admin-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.evento-admin-descripcion {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.evento-admin-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.evento-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+}
+
+.evento-detail i {
+    color: #0ff;
+    width: 16px;
+}
+
+.evento-detail span {
+    color: #ccc;
+}
+
+.evento-admin-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.evento-admin-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.btn-admin-edit {
+    background: rgba(0, 255, 255, 0.2);
+    color: #0ff;
+}
+
+.btn-admin-edit:hover {
+    background: rgba(0, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-admin-delete {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+}
+
+.btn-admin-delete:hover {
+    background: rgba(220, 53, 69, 0.4);
+    transform: translateY(-2px);
+}
+
+.empty-eventos {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(20, 30, 55, 0.7);
+    border-radius: 25px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.empty-eventos i {
+    font-size: 4rem;
+    color: #0ff;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.empty-eventos h3 {
+    margin-bottom: 0.5rem;
+}
+
+.empty-eventos p {
+    color: #aaa;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .eventos-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .eventos-filters {
+        width: 100%;
+    }
+    
+    .filter-select {
+        flex: 1;
+    }
+    
+    .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .evento-admin-details {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .evento-admin-actions {
+        flex-direction: column;
+    }
+}

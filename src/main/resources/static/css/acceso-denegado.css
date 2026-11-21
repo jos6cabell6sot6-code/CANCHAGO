@@ -1,0 +1,145 @@
+/* ========== ACCESO DENEGADO PAGE ========== */
+.error-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 100%);
+    padding: 2rem;
+}
+
+.error-card {
+    background: rgba(20, 30, 55, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 40px;
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 255, 0.2);
+    max-width: 500px;
+    width: 100%;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-icon {
+    font-size: 5rem;
+    color: #ff4757;
+    margin-bottom: 1.5rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); text-shadow: 0 0 0 rgba(255, 71, 87, 0); }
+    50% { transform: scale(1.1); text-shadow: 0 0 20px rgba(255, 71, 87, 0.5); }
+    100% { transform: scale(1); text-shadow: 0 0 0 rgba(255, 71, 87, 0); }
+}
+
+.error-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ff4757;
+}
+
+.error-card p {
+    color: #ccc;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.error-code {
+    font-size: 6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff4757, #ff6b81);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+}
+
+.error-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-error {
+    padding: 12px 25px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-home {
+    background: linear-gradient(135deg, #0ff, #0a7);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+}
+
+.btn-home:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+}
+
+.btn-contact {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.btn-contact:hover {
+    background: rgba(0, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.back-home {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.back-home a {
+    color: #0ff;
+    text-decoration: none;
+}
+
+.back-home a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .error-card {
+        padding: 2rem;
+    }
+    
+    .error-code {
+        font-size: 4rem;
+    }
+    
+    .error-card h2 {
+        font-size: 1.8rem;
+    }
+    
+    .error-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-error {
+        justify-content: center;
+    }
+}

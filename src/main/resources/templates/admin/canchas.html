@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Admin - Canchas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-futbol"></i>
+                <h3>SportReserve</h3>
+                <p>Panel Admin</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a th:href="@{/admin/usuarios}"><i class="fas fa-users"></i> Usuarios</a></li>
+                    <li><a th:href="@{/admin/canchas}" class="active"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+                    <li><a th:href="@{/admin/reservas}"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+                    <li><a th:href="@{/admin/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+                    <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1><i class="fas fa-table-tennis"></i> Gestión de Canchas</h1>
+                <a th:href="@{/admin/canchas/nueva}" class="btn-agregar"><i class="fas fa-plus"></i> Nueva Cancha</a>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <div class="admin-canchas-grid">
+                <div class="admin-cancha-card" th:each="cancha : ${canchas}">
+                    <div class="cancha-imagen">
+                        <img th:src="@{${cancha.imagenUrl != null ? cancha.imagenUrl : '/img/canchas/default.jpg'}}" th:alt="${cancha.nombre}">
+                    </div>
+                    <div class="cancha-info-admin">
+                        <h3 th:text="${cancha.nombre}">Cancha</h3>
+                        <p class="cancha-tipo" th:text="${cancha.tipo}">Tipo</p>
+                        <p class="cancha-precio">S/ <span th:text="${cancha.precioHora}">0</span> / hora</p>
+                        <p class="cancha-capacidad"><i class="fas fa-users"></i> <span th:text="${cancha.capacidad}">0</span> personas</p>
+                        <div class="cancha-acciones">
+                            <a th:href="@{/admin/canchas/editar/} + ${cancha.id}" class="btn-editar"><i class="fas fa-edit"></i> Editar</a>
+                            <a th:href="@{/admin/canchas/eliminar/} + ${cancha.id}" class="btn-eliminar" onclick="return confirm('¿Eliminar esta cancha?')"><i class="fas fa-trash"></i> Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

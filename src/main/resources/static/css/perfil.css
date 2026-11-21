@@ -1,0 +1,105 @@
+/* ========== PERFIL PAGE ========== */
+.perfil-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.perfil-avatar i {
+    font-size: 5rem;
+    color: #0ff;
+}
+
+.perfil-nombre h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.perfil-nombre h3 span {
+    color: #0ff;
+}
+
+.perfil-nombre p {
+    color: #aaa;
+}
+
+.perfil-form {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    border-radius: 30px;
+}
+
+.perfil-form .form-group {
+    margin-bottom: 1.2rem;
+}
+
+.perfil-form .form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    color: #ccc;
+}
+
+.perfil-form .form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.perfil-form .form-group input:focus {
+    outline: none;
+    border-color: #0ff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.perfil-form .form-group input:disabled,
+.perfil-form .form-group input[readonly] {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-actualizar {
+    background: linear-gradient(135deg, #0ff, #0a7);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 40px;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.btn-actualizar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    .perfil-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .perfil-form {
+        padding: 1.5rem;
+    }
+}

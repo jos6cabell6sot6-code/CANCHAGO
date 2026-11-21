@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Mis Reservas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <i class="fas fa-futbol logo-icon"></i>
+            <h1>Sport<span>Reserve</span></h1>
+        </div>
+        <p class="slogan">Automatiza tu deporte, reserva inteligente</p>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a th:href="@{/canchas}"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+            <li><a th:href="@{/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+            <li><a th:href="@{/galeria}"><i class="fas fa-images"></i> Galería</a></li>
+            <li><a th:href="@{/precios}"><i class="fas fa-tag"></i> Precios</a></li>
+            <li><a th:href="@{/contacto}"><i class="fas fa-envelope"></i> Contacto</a></li>
+            <li><a th:href="@{/reservas}"><i class="fas fa-calendar-plus"></i> Nueva Reserva</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="section-card">
+            <div class="glass-card">
+                <h2><i class="fas fa-calendar-check"></i> Mis Reservas</h2>
+
+                <div th:if="${param.success}" class="alert alert-success" th:text="${param.success}"></div>
+                <div th:if="${param.error}" class="alert alert-error" th:text="${param.error}"></div>
+
+                <div th:if="${reservas != null and !reservas.empty}">
+                    <div class="reservas-lista">
+                        <div class="reserva-item" th:each="reserva : ${reservas}">
+                            <div class="reserva-status" th:class="${reserva.estado}">
+                                <span th:text="${reserva.estado}">Estado</span>
+                            </div>
+                            <div class="reserva-info">
+                                <h3 th:text="${reserva.cancha.nombre}">Cancha</h3>
+                                <div class="reserva-detalles">
+                                    <div class="detalle">
+                                        <i class="fas fa-calendar-day"></i>
+                                        <span th:text="${#temporals.format(reserva.fechaReserva, 'dd/MM/yyyy')}">Fecha</span>
+                                    </div>
+                                    <div class="detalle">
+                                        <i class="fas fa-clock"></i>
+                                        <span th:text="${reserva.horaInicio} + ' - ' + ${reserva.horaFin}">Horario</span>
+                                    </div>
+                                    <div class="detalle">
+                                        <i class="fas fa-dollar-sign"></i>
+                                        <span th:text="'S/ ' + ${reserva.montoTotal}">Monto</span>
+                                    </div>
+                                    <div class="detalle">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy HH:mm')}">Creada</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reserva-acciones">
+                                <a th:if="${reserva.estado == 'PENDIENTE' or reserva.estado == 'CONFIRMADA'}" 
+                                   th:href="@{/pago/} + ${reserva.id}" class="btn-pagar">
+                                    <i class="fas fa-credit-card"></i> Pagar
+                                </a>
+                                <a th:if="${reserva.estado == 'PENDIENTE' or reserva.estado == 'CONFIRMADA'}" 
+                                   th:href="@{/reservas/cancelar/} + ${reserva.id}" 
+                                   class="btn-cancelar" 
+                                   onclick="return confirm('¿Estás seguro de cancelar esta reserva?')">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${reservas == null or reservas.empty}" class="empty-state">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>No tienes reservas activas</h3>
+                    <p>¡Reserva tu primera cancha y comienza a disfrutar!</p>
+                    <a th:href="@{/reservas}" class="btn-reservar">Reservar ahora</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>SportReserve</h4>
+                <p>Automatizando el deporte desde 2026</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-phone"></i> +51 987 654 321</p>
+                <p><i class="fas fa-envelope"></i> reservas@sportreserve.pe</p>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SportReserve - Gestión inteligente de canchas deportivas</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/mis-reservas.js}"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Registro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <i class="fas fa-futbol logo-icon"></i>
+                <h1>Sport<span>Reserve</span></h1>
+                <p>Crea tu cuenta y comienza a reservar</p>
+            </div>
+
+            <form th:action="@{/registrar}" th:object="${usuarioDTO}" method="post" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-qrcode"></i> DNI</label>
+                        <div class="input-with-button">
+                            <input type="text" th:field="*{dni}" placeholder="8 dígitos" maxlength="8" id="dniInput">
+                            <button type="button" class="btn-consultar" onclick="consultarDNI()">Consultar</button>
+                        </div>
+                        <small class="form-error" th:if="${#fields.hasErrors('dni')}" th:errors="*{dni}"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Nombres</label>
+                        <input type="text" th:field="*{nombres}" placeholder="Tus nombres" id="nombresInput">
+                        <small class="form-error" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-tag"></i> Apellidos</label>
+                        <input type="text" th:field="*{apellidos}" placeholder="Tus apellidos" id="apellidosInput">
+                        <small class="form-error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" th:field="*{email}" placeholder="correo@ejemplo.com">
+                        <small class="form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Teléfono</label>
+                        <input type="tel" th:field="*{telefono}" placeholder="9 dígitos" maxlength="9">
+                        <small class="form-error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Contraseña</label>
+                        <input type="password" th:field="*{password}" placeholder="Mínimo 6 caracteres" id="passwordInput">
+                        <small class="form-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirmar Contraseña</label>
+                        <input type="password" placeholder="Repite tu contraseña" id="confirmPasswordInput">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" id="registroBtn">Registrarse <i class="fas fa-user-plus"></i></button>
+            </form>
+
+            <div class="auth-footer">
+                <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function consultarDNI() {
+            const dni = document.getElementById('dniInput').value;
+            if (dni.length !== 8) {
+                alert('Ingrese un DNI válido de 8 dígitos');
+                return;
+            }
+
+            fetch('/api/consultar-dni?dni=' + dni, { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.nombres) {
+                        document.getElementById('nombresInput').value = data.nombres;
+                        document.getElementById('apellidosInput').value = (data.apellidoPaterno || '') + ' ' + (data.apellidoMaterno || '');
+                        alert('Datos cargados correctamente');
+                    } else {
+                        alert('No se encontraron datos para este DNI');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error al consultar el DNI');
+                });
+        }
+
+        document.getElementById('registroBtn')?.addEventListener('click', function(e) {
+            const password = document.getElementById('passwordInput').value;
+            const confirm = document.getElementById('confirmPasswordInput').value;
+            if (password !== confirm) {
+                e.preventDefault();
+                alert('Las contraseñas no coinciden');
+            }
+        });
+    </script>
+</body>
+</html>

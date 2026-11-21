@@ -1,0 +1,829 @@
+
+/* =====================================================
+   CANCHAGO - PAGINA PRINCIPAL
+   Diseño moderno deportivo
+   Colores: Verde, negro y blanco
+===================================================== */
+
+:root {
+    --cg-green: #16a34a;
+    --cg-green-light: #4ade80;
+    --cg-green-dark: #15803d;
+    --cg-black: #080e0a;
+    --cg-dark: #101a13;
+    --cg-white: #ffffff;
+    --cg-gray: #737b75;
+    --cg-light: #f4f5f2;
+    --cg-border: #e5e7e5;
+    --cg-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+/* BASE */
+
+.cg-home {
+    width: 100%;
+    overflow: hidden;
+    background: var(--cg-light);
+    color: var(--cg-black);
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.cg-home *,
+.cg-home *::before,
+.cg-home *::after {
+    box-sizing: border-box;
+}
+
+.cg-home a {
+    text-decoration: none;
+}
+
+/* =====================================================
+   HERO PRINCIPAL
+===================================================== */
+
+.cg-home .hero-section {
+    position: relative;
+    isolation: isolate;
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 35px;
+    padding: 85px clamp(25px, 8vw, 125px);
+    color: white;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 18, 10, .97) 0%,
+            rgba(5, 18, 10, .88) 45%,
+            rgba(5, 18, 10, .48) 100%
+        ),
+        url('../img/canchas/banner.jpg') center 55% / cover no-repeat,
+        #07140d;
+}
+
+.cg-home .hero-section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .18;
+    background-image:
+        linear-gradient(rgba(74,222,128,.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,222,128,.13) 1px, transparent 1px);
+    background-size: 65px 65px;
+}
+
+.cg-home .hero-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cg-green), var(--cg-green-light));
+}
+
+.cg-home .hero-content {
+    width: 100%;
+    max-width: 720px;
+    animation: cgEntrance .7s ease both;
+}
+
+.cg-home .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    margin-bottom: 25px;
+    color: var(--cg-green-light);
+    background: rgba(22,163,74,.12);
+    border: 1px solid rgba(74,222,128,.35);
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.cg-home .hero-badge i {
+    font-size: .5rem;
+    color: var(--cg-green-light);
+}
+
+.cg-home .hero-content h1 {
+    color: white;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: .99;
+    letter-spacing: -4px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.cg-home .hero-content .highlight {
+    color: var(--cg-green-light);
+    text-shadow: 0 0 30px rgba(74,222,128,.15);
+}
+
+.cg-home .hero-content > p {
+    max-width: 580px;
+    color: #d1d5d1;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.cg-home .hero-content > p strong {
+    color: var(--cg-green-light);
+}
+
+.cg-home .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    align-items: center;
+}
+
+.cg-home .hero-buttons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.cg-home .hero-buttons .btn-primary {
+    color: white;
+    background: var(--cg-green);
+    border: 1px solid var(--cg-green);
+    box-shadow: 0 8px 25px rgba(22,163,74,.22);
+}
+
+.cg-home .hero-buttons .btn-primary:hover {
+    background: var(--cg-green-dark);
+    transform: translateY(-3px);
+}
+
+.cg-home .hero-buttons .btn-secondary {
+    color: white;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.55);
+}
+
+.cg-home .hero-buttons .btn-secondary:hover {
+    color: var(--cg-black);
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* BENEFICIOS */
+
+.cg-home .hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 23px;
+    margin-top: 28px;
+}
+
+.cg-home .hero-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #d1d5d1;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.cg-home .hero-benefits i {
+    color: var(--cg-green-light);
+}
+
+/* ESTADISTICAS */
+
+.cg-home .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    max-width: 850px;
+}
+
+.cg-home .stat {
+    flex: 1 1 150px;
+    padding: 17px 20px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+    transition: .25s ease;
+}
+
+.cg-home .stat:hover {
+    border-color: var(--cg-green);
+    background: rgba(22,163,74,.12);
+    transform: translateY(-4px);
+}
+
+.cg-home .stat i {
+    display: block;
+    color: var(--cg-green-light);
+    font-size: 1.4rem;
+    margin-bottom: 7px;
+}
+
+.cg-home .stat h3 {
+    color: white;
+    font-size: 1.9rem;
+    font-weight: 900;
+}
+
+.cg-home .stat p {
+    color: #d1d5d1;
+    font-size: .85rem;
+}
+
+/* =====================================================
+   SECCIONES GENERALES
+===================================================== */
+
+.cg-home .section-card {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 65px clamp(20px, 5vw, 65px);
+}
+
+.cg-home .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.cg-home .section-label {
+    display: block;
+    color: var(--cg-green);
+    font-size: .76rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.cg-home .section-heading h2 {
+    color: var(--cg-black);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+.cg-home .section-heading p {
+    color: var(--cg-gray);
+    font-size: .98rem;
+}
+
+.cg-home .section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cg-green-dark);
+    font-weight: 800;
+    font-size: .9rem;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.cg-home .section-link:hover {
+    color: var(--cg-green);
+    gap: 14px;
+}
+
+/* =====================================================
+   CANCHAS DESTACADAS
+===================================================== */
+
+.cg-home .canchas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 25px;
+}
+
+.cg-home .cancha-card-3d {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--cg-border);
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.045);
+    transition: .3s ease;
+    animation: cgEntrance .5s ease both;
+}
+
+.cg-home .cancha-card-3d:hover {
+    transform: translateY(-7px);
+    border-color: rgba(22,163,74,.5);
+    box-shadow: var(--cg-shadow);
+}
+
+.cg-home .cancha-img {
+    position: relative;
+    width: 100%;
+    height: 235px;
+    overflow: hidden;
+    background: #dfe5df;
+}
+
+.cg-home .cancha-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.cg-home .cancha-card-3d:hover .cancha-img img {
+    transform: scale(1.07);
+}
+
+.cg-home .cancha-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 12px;
+    color: white;
+    background: rgba(8,14,10,.82);
+    border: 1px solid rgba(74,222,128,.5);
+    border-radius: 30px;
+    font-size: .73rem;
+    font-weight: 800;
+}
+
+.cg-home .cancha-badge i {
+    color: var(--cg-green-light);
+}
+
+.cg-home .cancha-info {
+    padding: 22px;
+}
+
+.cg-home .cancha-info h3 {
+    color: var(--cg-black);
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 9px;
+}
+
+.cg-home .cancha-tipo {
+    color: var(--cg-gray);
+    font-size: .9rem;
+    margin-bottom: 20px;
+}
+
+.cg-home .cancha-tipo i {
+    color: var(--cg-green);
+    margin-right: 5px;
+}
+
+.cg-home .cancha-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cg-border);
+}
+
+.cg-home .precio-label {
+    color: var(--cg-gray);
+    font-size: .75rem;
+}
+
+.cg-home .cancha-precio {
+    color: var(--cg-green-dark);
+    font-size: 1.35rem;
+    font-weight: 900;
+}
+
+.cg-home .cancha-precio small {
+    color: var(--cg-gray);
+    font-size: .75rem;
+    font-weight: 500;
+}
+
+.cg-home .btn-reservar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 15px;
+    color: white;
+    background: var(--cg-green);
+    border-radius: 8px;
+    font-size: .83rem;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.cg-home .btn-reservar:hover {
+    background: var(--cg-green-dark);
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   EVENTOS
+===================================================== */
+
+.cg-home .eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+}
+
+.cg-home .evento-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--cg-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.035);
+    transition: .25s ease;
+}
+
+.cg-home .evento-card:hover {
+    border-color: var(--cg-green);
+    box-shadow: var(--cg-shadow);
+    transform: translateY(-4px);
+}
+
+.cg-home .evento-fecha {
+    flex: 0 0 75px;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: var(--cg-green);
+    border-radius: 11px;
+}
+
+.cg-home .evento-fecha .dia {
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.cg-home .evento-fecha .mes {
+    font-size: .8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.cg-home .evento-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cg-home .evento-info h3 {
+    color: var(--cg-black);
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.cg-home .evento-info p {
+    color: var(--cg-gray);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.cg-home .evento-info .btn-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cg-green-dark);
+    font-weight: 800;
+}
+
+.cg-home .evento-info .btn-mas:hover {
+    color: var(--cg-green);
+}
+
+/* =====================================================
+   TESTIMONIOS
+===================================================== */
+
+.cg-home .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+}
+
+.cg-home .testimonio {
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--cg-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.035);
+    transition: .25s;
+}
+
+.cg-home .testimonio:hover {
+    transform: translateY(-5px);
+    border-color: rgba(22,163,74,.5);
+    box-shadow: var(--cg-shadow);
+}
+
+.cg-home .testimonio-estrellas {
+    color: #e9a400;
+    margin-bottom: 16px;
+}
+
+.cg-home .testimonio-texto {
+    color: #444d46;
+    font-size: .95rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.cg-home .testimonio-autor {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-top: 15px;
+    border-top: 1px solid var(--cg-border);
+    color: var(--cg-black);
+    font-weight: 800;
+}
+
+.cg-home .testimonio-autor i {
+    color: var(--cg-green);
+    font-size: 1.9rem;
+}
+
+/* =====================================================
+   MENSAJES VACIOS
+===================================================== */
+
+.cg-home .empty-state {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--cg-border);
+    border-radius: 15px;
+}
+
+.cg-home .empty-state > i {
+    color: var(--cg-green);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.cg-home .empty-state h3 {
+    color: var(--cg-black);
+    margin-bottom: 8px;
+}
+
+.cg-home .empty-state p {
+    color: var(--cg-gray);
+}
+
+/* =====================================================
+   LLAMADA A LA ACCION
+===================================================== */
+
+.cg-home .cta-section {
+    position: relative;
+    isolation: isolate;
+    margin: 20px clamp(18px, 5vw, 65px) 65px;
+    padding: clamp(45px, 7vw, 85px) 25px;
+    text-align: center;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 20%,
+        rgba(74,222,128,.18), transparent 35%),
+        linear-gradient(125deg,#07140d,#102c19);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.cg-home .cta-section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg,var(--cg-green),var(--cg-green-light));
+}
+
+.cg-home .cta-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.cg-home .cta-content h2 {
+    color: white;
+    font-size: clamp(2rem,4vw,3.3rem);
+    line-height: 1.2;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.cg-home .cta-content h2 span {
+    display: block;
+    color: var(--cg-green-light);
+}
+
+.cg-home .cta-content p {
+    color: #d1d5d1;
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.cg-home .cta-content .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 27px;
+    color: white;
+    background: var(--cg-green);
+    border: 1px solid var(--cg-green);
+    border-radius: 9px;
+    font-weight: 900;
+    transition: .25s;
+}
+
+.cg-home .cta-content .btn-primary:hover {
+    background: var(--cg-green-dark);
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   ANIMACIONES
+===================================================== */
+
+@keyframes cgEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   TABLETS
+===================================================== */
+
+@media(max-width:1000px) {
+
+    .cg-home .hero-section {
+        min-height: 570px;
+        padding: 65px 35px;
+    }
+
+    .cg-home .canchas-grid,
+    .cg-home .testimonios-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .cg-home .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   MOVILES
+===================================================== */
+
+@media(max-width:600px) {
+
+    .cg-home .hero-section {
+        min-height: auto;
+        padding: 55px 20px 35px;
+        gap: 30px;
+        background-position: center;
+    }
+
+    .cg-home .hero-content h1 {
+        font-size: clamp(3rem,12vw,4.2rem);
+        letter-spacing: -2px;
+    }
+
+    .cg-home .hero-content > p {
+        font-size: .95rem;
+    }
+
+    .cg-home .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cg-home .hero-buttons a {
+        width: 100%;
+    }
+
+    .cg-home .hero-benefits {
+        gap: 13px;
+    }
+
+    .cg-home .hero-benefits span {
+        font-size: .72rem;
+    }
+
+    .cg-home .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 8px;
+    }
+
+    .cg-home .stat {
+        min-width: 0;
+        padding: 12px 6px;
+        text-align: center;
+    }
+
+    .cg-home .stat h3 {
+        font-size: 1.35rem;
+    }
+
+    .cg-home .stat p {
+        font-size: .67rem;
+    }
+
+    .cg-home .stat i {
+        font-size: 1rem;
+    }
+
+    .cg-home .section-card {
+        padding: 42px 17px;
+    }
+
+    .cg-home .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cg-home .section-heading h2 {
+        font-size: 2rem;
+    }
+
+    .cg-home .canchas-grid,
+    .cg-home .testimonios-grid,
+    .cg-home .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cg-home .cancha-img {
+        height: 220px;
+    }
+
+    .cg-home .evento-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .cg-home .evento-fecha {
+        flex-basis: 62px;
+        min-height: 72px;
+    }
+
+    .cg-home .evento-fecha .dia {
+        font-size: 1.5rem;
+    }
+
+    .cg-home .cta-section {
+        margin: 10px 16px 40px;
+        padding: 45px 18px;
+    }
+
+    .cg-home .cta-content h2 {
+        font-size: 2rem;
+    }
+
+    .cg-home .cancha-card-bottom {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Precios y Promociones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <i class="fas fa-futbol logo-icon"></i>
+            <h1>Sport<span>Reserve</span></h1>
+        </div>
+        <p class="slogan">Automatiza tu deporte, reserva inteligente</p>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a th:href="@{/canchas}"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+            <li><a th:href="@{/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+            <li><a th:href="@{/galeria}"><i class="fas fa-images"></i> Galería</a></li>
+            <li><a th:href="@{/precios}" class="active"><i class="fas fa-tag"></i> Precios</a></li>
+            <li><a th:href="@{/contacto}"><i class="fas fa-envelope"></i> Contacto</a></li>
+            <li><a th:href="@{/mis-reservas}"><i class="fas fa-calendar-check"></i> Mis Reservas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="section-card">
+            <div class="glass-card">
+                <h2><i class="fas fa-dollar-sign"></i> Lista de Precios</h2>
+                
+                <div class="precios-tabla">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cancha</th>
+                                <th>Tipo</th>
+                                <th>Precio x Hora</th>
+                                <th>Capacidad</th>
+                                <th>Promoción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cancha : ${canchas}">
+                                <td><strong th:text="${cancha.nombre}">Cancha</strong></td>
+                                <td><span class="badge-tipo" th:text="${cancha.tipo}">Tipo</span></td>
+                                <td class="precio">S/ <span th:text="${cancha.precioHora}">0</span></td>
+                                <td><i class="fas fa-users"></i> <span th:text="${cancha.capacidad}">0</span></td>
+                                <td class="promocion">
+                                    <span th:if="${cancha.tipo == 'Fútbol'}"> 2x1 Martes y Jueves</span>
+                                    <span th:if="${cancha.tipo == 'Tenis'}"> Clase gratis al reservar 3h</span>
+                                    <span th:if="${cancha.tipo == 'Básquet'}"> Early bird: 40% off antes 10am</span>
+                                    <span th:if="${cancha.tipo == 'Vóley'}"> 15% dscto. grupo 6+</span>
+                                    <span th:if="${cancha.tipo == 'Paddle'}"> Promo parejas 20% off</span>
+                                    <span th:if="${cancha.tipo != 'Fútbol' and cancha.tipo != 'Tenis' and cancha.tipo != 'Básquet' and cancha.tipo != 'Vóley' and cancha.tipo != 'Paddle'}"> Consultar promociones</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Paquetes especiales -->
+                <div class="paquetes-section">
+                    <h3><i class="fas fa-gift"></i> Paquetes Especiales</h3>
+                    <div class="paquetes-grid">
+                        <div class="paquete-card">
+                            <div class="paquete-header">
+                                <h4>Pack Amateur</h4>
+                                <p class="paquete-precio">S/ 400<span>/mes</span></p>
+                            </div>
+                            <ul class="paquete-beneficios">
+                                <li><i class="fas fa-check"></i> 4 reservas al mes</li>
+                                <li><i class="fas fa-check"></i> Cualquier cancha</li>
+                                <li><i class="fas fa-check"></i> Flexibilidad de horarios</li>
+                            </ul>
+                            <a th:href="@{/login}" class="btn-paquete">Contratar</a>
+                        </div>
+                        <div class="paquete-card destacado">
+                            <div class="paquete-badge">MÁS POPULAR</div>
+                            <div class="paquete-header">
+                                <h4>Pack Pro</h4>
+                                <p class="paquete-precio">S/ 750<span>/mes</span></p>
+                            </div>
+                            <ul class="paquete-beneficios">
+                                <li><i class="fas fa-check"></i> 8 reservas al mes</li>
+                                <li><i class="fas fa-check"></i> Prioridad en reservas</li>
+                                <li><i class="fas fa-check"></i> 20% descuento adicional</li>
+                                <li><i class="fas fa-check"></i> Invitación a eventos VIP</li>
+                            </ul>
+                            <a th:href="@{/login}" class="btn-paquete">Contratar</a>
+                        </div>
+                        <div class="paquete-card">
+                            <div class="paquete-header">
+                                <h4>Pack Empresarial</h4>
+                                <p class="paquete-precio">S/ 1500<span>/mes</span></p>
+                            </div>
+                            <ul class="paquete-beneficios">
+                                <li><i class="fas fa-check"></i> 20 reservas al mes</li>
+                                <li><i class="fas fa-check"></i> Área corporativa exclusiva</li>
+                                <li><i class="fas fa-check"></i> Catering incluido</li>
+                            </ul>
+                            <a th:href="@{/contacto}" class="btn-paquete">Contactar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="promo-banner-3d">
+                    <i class="fas fa-gift"></i> <strong>OFERTA ESPECIAL:</strong> Reserva hoy y lleva 30 minutos gratis + hidratación para todo el equipo. 
+                    <span>¡Válido hasta fin de mes!</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>SportReserve</h4>
+                <p>Automatizando el deporte desde 2026</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-phone"></i> +51 987 654 321</p>
+                <p><i class="fas fa-envelope"></i> reservas@sportreserve.pe</p>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SportReserve - Gestión inteligente de canchas deportivas</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/precios.js}"></script>
+</body>
+</html>

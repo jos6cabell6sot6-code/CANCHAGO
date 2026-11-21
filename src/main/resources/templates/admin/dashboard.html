@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-futbol"></i>
+                <h3>SportReserve</h3>
+                <p>Panel Admin</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a th:href="@{/admin/dashboard}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a th:href="@{/admin/usuarios}"><i class="fas fa-users"></i> Usuarios</a></li>
+                    <li><a th:href="@{/admin/canchas}"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+                    <li><a th:href="@{/admin/reservas}"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+                    <li><a th:href="@{/admin/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+                    <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                <div class="admin-user">
+                    <i class="fas fa-user-shield"></i>
+                    <span sec:authentication="name">Admin</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card-admin">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3 th:text="${totalUsuarios}">0</h3>
+                        <p>Usuarios Registrados</p>
+                    </div>
+                </div>
+                <div class="stat-card-admin">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3 th:text="${totalReservas}">0</h3>
+                        <p>Reservas Totales</p>
+                    </div>
+                </div>
+                <div class="stat-card-admin">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3 th:text="${reservasPendientes}">0</h3>
+                        <p>Reservas Pendientes</p>
+                    </div>
+                </div>
+                <div class="stat-card-admin">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <h3>S/ 0</h3>
+                        <p>Ingresos del Mes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-welcome">
+                <div class="glass-card">
+                    <h2><i class="fas fa-crown"></i> Bienvenido Administrador</h2>
+                    <p>Desde aquí puedes gestionar todo el sistema: usuarios, canchas, reservas y eventos.</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3><i class="fas fa-bolt"></i> Acciones Rápidas</h3>
+                <div class="actions-grid">
+                    <a th:href="@{/admin/canchas/nueva}" class="action-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Agregar Cancha</span>
+                    </a>
+                    <a th:href="@{/admin/eventos/nuevo}" class="action-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Agregar Evento</span>
+                    </a>
+                    <a th:href="@{/admin/usuarios}" class="action-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Gestionar Usuarios</span>
+                    </a>
+                    <a th:href="@{/admin/reservas}" class="action-btn">
+                        <i class="fas fa-eye"></i>
+                        <span>Ver Reservas</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Contacto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <i class="fas fa-futbol logo-icon"></i>
+            <h1>Sport<span>Reserve</span></h1>
+        </div>
+        <p class="slogan">Automatiza tu deporte, reserva inteligente</p>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a th:href="@{/canchas}"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+            <li><a th:href="@{/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+            <li><a th:href="@{/galeria}"><i class="fas fa-images"></i> Galería</a></li>
+            <li><a th:href="@{/precios}"><i class="fas fa-tag"></i> Precios</a></li>
+            <li><a th:href="@{/contacto}" class="active"><i class="fas fa-envelope"></i> Contacto</a></li>
+            <li><a th:href="@{/mis-reservas}"><i class="fas fa-calendar-check"></i> Mis Reservas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="section-card">
+            <div class="glass-card">
+                <h2><i class="fas fa-headset"></i> Contáctanos</h2>
+                
+                <div class="contacto-grid">
+                    <div class="contacto-info">
+                        <h3>Información de contacto</h3>
+                        <div class="contacto-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Dirección</strong>
+                                <p>Av. Deportiva 123, San Borja</p>
+                                <p>Lima - Perú</p>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <p>+51 987 654 321</p>
+                                <p>(01) 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>reservas@sportreserve.pe</p>
+                                <p>ventas@sportreserve.pe</p>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horario de atención</strong>
+                                <p>Lunes a Domingo: 8:00 am - 10:00 pm</p>
+                                <p>24/7 atención por WhatsApp</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contacto-formulario">
+                        <h3>Envíanos un mensaje</h3>
+                        <form id="contactoForm" method="post">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-user"></i> Nombre</label>
+                                    <input type="text" placeholder="Tu nombre completo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-envelope"></i> Email</label>
+                                    <input type="email" placeholder="tu@email.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Teléfono</label>
+                                <input type="tel" placeholder="9 dígitos">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-comment"></i> Mensaje</label>
+                                <textarea rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-enviar">Enviar mensaje <i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Mapa -->
+                <div class="mapa-container">
+                    <h3><i class="fas fa-map"></i> Ubicación</h3>
+                    <div class="mapa">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.123456789!2d-77.016667!3d-12.083333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzU5LjkiUyA3N8KwMDAnMjAuMCJX!5e0!3m2!1ses!2spe!4v1234567890" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>SportReserve</h4>
+                <p>Automatizando el deporte desde 2026</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-phone"></i> +51 987 654 321</p>
+                <p><i class="fas fa-envelope"></i> reservas@sportreserve.pe</p>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SportReserve - Gestión inteligente de canchas deportivas</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/contacto.js}"></script>
+</body>
+</html>

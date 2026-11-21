@@ -1,0 +1,368 @@
+
+/* ==========================================
+   CANCHA LA 10 - GESTIÓN DE HORARIOS
+   Tema blanco, gris y rojo
+========================================== */
+
+.horarios-page {
+    background: #f5f6f8;
+    min-height: 80vh;
+    padding: 45px 20px 65px;
+    color: #222;
+}
+
+.horarios-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* ENCABEZADO */
+
+.horarios-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.horarios-header .subtitulo {
+    color: #f22635;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.horarios-header h1 {
+    font-size: 32px;
+    font-weight: 850;
+    color: #171717;
+    margin: 8px 0;
+}
+
+.horarios-header h1 span {
+    color: #f22635;
+}
+
+.horarios-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.icono-header {
+    width: 65px;
+    height: 65px;
+    background: #fff0f1;
+    color: #f22635;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+}
+
+/* TARJETAS */
+
+.horario-card {
+    background: #fff;
+    padding: 27px;
+    border: 1px solid #ededed;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.045);
+}
+
+.card-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-titulo i {
+    color: #f22635;
+    font-size: 21px;
+}
+
+.card-titulo h2 {
+    color: #202020;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.descripcion {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* FORMULARIOS */
+
+.form-seleccion {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-grupo label {
+    color: #303030;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-grupo select,
+.form-grupo input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    background: #fff;
+    border: 1px solid #dedede;
+    border-radius: 9px;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-grupo select:focus,
+.form-grupo input:focus {
+    border-color: #f22635;
+    box-shadow: 0 0 0 3px rgba(242,38,53,.09);
+}
+
+/* BOTONES */
+
+.btn-rojo,
+.btn-bloquear {
+    min-height: 46px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #f22635;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.btn-rojo:hover,
+.btn-bloquear:hover {
+    background: #d71929;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-bloquear {
+    background: #242424;
+}
+
+.btn-bloquear:hover {
+    background: #444;
+}
+
+.btn-completo {
+    width: 100%;
+    grid-column: 1 / -1;
+}
+
+/* TABLA */
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.tabla-horarios th {
+    padding: 16px 12px;
+    background: #f7f7f7;
+    color: #444;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-horarios td {
+    padding: 15px 12px;
+    color: #555;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-horarios tr:hover td {
+    background: #fffafa;
+}
+
+/* ETIQUETAS */
+
+.tipo-regular,
+.tipo-bloqueo,
+.estado-activo,
+.estado-inactivo {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.tipo-regular {
+    background: #eaf3ff;
+    color: #2563a8;
+}
+
+.tipo-bloqueo {
+    background: #fff0f1;
+    color: #e32636;
+}
+
+.estado-activo {
+    background: #e7f8ee;
+    color: #168348;
+}
+
+.estado-inactivo {
+    background: #eeeeee;
+    color: #666;
+}
+
+/* ACCIONES */
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.acciones form {
+    margin: 0;
+}
+
+.btn-estado {
+    padding: 8px 10px;
+    background: #fff5e6;
+    color: #a66a00;
+    border: 1px solid #f1d9a8;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.btn-eliminar {
+    width: 34px;
+    height: 34px;
+    background: #fff0f1;
+    color: #e32636;
+    border: 1px solid #ffc5ca;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* MENSAJES */
+
+.mensaje {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mensaje-success {
+    color: #168348;
+    background: #e7f8ee;
+    border: 1px solid #b5e7c6;
+}
+
+.mensaje-error {
+    color: #d71929;
+    background: #fff0f1;
+    border: 1px solid #ffc5ca;
+}
+
+/* SIN HORARIOS */
+
+.sin-horarios {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.sin-horarios i {
+    color: #f22635;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.sin-horarios h3 {
+    color: #222;
+    font-size: 18px;
+}
+
+.sin-horarios p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    .horarios-page {
+        padding: 30px 14px;
+    }
+
+    .horarios-header h1 {
+        font-size: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-seleccion {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .horario-card {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 480px) {
+    .horarios-header h1 {
+        font-size: 22px;
+    }
+
+    .icono-header {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .card-titulo h2 {
+        font-size: 16px;
+    }
+}

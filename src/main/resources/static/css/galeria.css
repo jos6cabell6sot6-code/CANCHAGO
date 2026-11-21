@@ -1,0 +1,572 @@
+/* ==========================================
+   CANCHA LA 10 - GALERÍA
+========================================== */
+
+:root {
+    --rojo: #f22635;
+    --rojo-hover: #d91c2b;
+    --rojo-suave: #fff0f1;
+
+    --negro: #151515;
+    --gris-texto: #707070;
+
+    --gris-claro: #f5f6f8;
+
+    --blanco: #ffffff;
+
+    --borde: #e7e7e7;
+}
+
+
+/* ==========================================
+   FONDO
+========================================== */
+
+.galeria-main {
+    background: var(--gris-claro);
+    min-height: 600px;
+    padding: 1px 0;
+}
+
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+
+.section-card {
+
+    width: min(1100px, 92%);
+
+    margin: 70px auto 80px;
+}
+
+
+.glass-card {
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+
+    border-radius: 20px;
+
+    padding: 34px 30px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.galeria-header {
+
+    display: flex;
+
+    justify-content: center;
+
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+
+.titulo-galeria {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+}
+
+
+.titulo-galeria > i {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 56px;
+
+    height: 56px;
+
+    background: var(--rojo-suave);
+
+    color: var(--rojo);
+
+    border-radius: 14px;
+
+    font-size: 22px;
+}
+
+
+.titulo-galeria h2 {
+
+    margin: 0 0 6px;
+
+    color: var(--negro);
+
+    font-size: 30px;
+
+    font-weight: 800;
+}
+
+
+.titulo-galeria p {
+
+    margin: 0;
+
+    color: var(--gris-texto);
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   FILTROS
+========================================== */
+
+.galeria-filtros {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 30px 0 35px;
+}
+
+
+.filtro-btn {
+
+    background: #ffffff;
+
+    color: var(--gris-texto);
+
+    border: 1px solid #e2e2e2;
+
+    padding: 11px 22px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.filtro-btn:hover {
+
+    border-color: var(--rojo);
+
+    color: var(--rojo);
+
+    transform: translateY(-2px);
+}
+
+
+.filtro-btn.activo {
+
+    background: var(--rojo);
+
+    border-color: var(--rojo);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 8px 18px rgba(242, 38, 53, 0.20);
+}
+
+
+/* ==========================================
+   GRID DE IMÁGENES
+========================================== */
+
+.galeria-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 22px;
+}
+
+
+/* ==========================================
+   IMAGEN
+========================================== */
+
+.galeria-item {
+
+    position: relative;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: #eeeeee;
+
+    cursor: pointer;
+
+    border: 1px solid #e6e6e6;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.galeria-item:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 16px 35px rgba(0, 0, 0, 0.16);
+}
+
+
+.galeria-item img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+.galeria-item:hover img {
+
+    transform: scale(1.08);
+}
+
+
+/* ==========================================
+   OVERLAY
+========================================== */
+
+.galeria-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 24px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(21, 21, 21, 0.90),
+            rgba(21, 21, 21, 0.05)
+        );
+
+    color: #ffffff;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease;
+}
+
+
+.galeria-item:hover .galeria-overlay {
+
+    opacity: 1;
+}
+
+
+.galeria-overlay h3 {
+
+    margin: 0 0 5px;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+.galeria-overlay p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #eeeeee;
+}
+
+
+.galeria-overlay > div > i {
+
+    color: var(--rojo);
+
+    font-size: 22px;
+
+    margin-bottom: 10px;
+}
+
+
+.zoom-icon {
+
+    align-self: flex-end;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: var(--rojo);
+
+    color: #ffffff;
+
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   SIN RESULTADOS
+========================================== */
+
+.sin-resultados {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 50px 20px;
+}
+
+
+.sin-resultados i {
+
+    color: var(--rojo);
+
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+
+.sin-resultados h3 {
+
+    color: var(--negro);
+
+    margin: 0 0 8px;
+}
+
+
+.sin-resultados p {
+
+    color: var(--gris-texto);
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.modal-galeria {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+        rgba(0, 0, 0, 0.85);
+}
+
+
+.modal-galeria.activo {
+
+    display: flex;
+}
+
+
+.modal-galeria img {
+
+    max-width: 90%;
+
+    max-height: 85vh;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+
+.cerrar-modal {
+
+    position: absolute;
+
+    top: 25px;
+
+    right: 35px;
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--rojo);
+
+    color: #ffffff;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.cerrar-modal:hover {
+
+    transform: rotate(90deg);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .section-card {
+
+        width: 94%;
+
+        margin: 40px auto 55px;
+    }
+
+
+    .glass-card {
+
+        padding: 28px 18px;
+    }
+
+
+    .titulo-galeria {
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+
+    .titulo-galeria h2 {
+
+        font-size: 25px;
+    }
+
+
+    .galeria-grid {
+
+        grid-template-columns:
+            repeat(auto-fit, minmax(200px, 1fr));
+
+        gap: 16px;
+    }
+
+
+    .galeria-item {
+
+        height: 250px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .galeria-filtros {
+
+        gap: 8px;
+    }
+
+
+    .filtro-btn {
+
+        padding: 9px 15px;
+
+        font-size: 12px;
+    }
+
+
+    .galeria-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .galeria-item {
+
+        height: 270px;
+    }
+
+
+    .cerrar-modal {
+
+        top: 15px;
+
+        right: 15px;
+    }
+
+}

@@ -1,0 +1,246 @@
+/* ========== ADMIN CANCHAS CSS ========== */
+.canchas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.canchas-search {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.canchas-search input {
+    padding: 10px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 250px;
+}
+
+.canchas-search input:focus {
+    outline: none;
+    border-color: #0ff;
+}
+
+.canchas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.cancha-admin-card {
+    background: rgba(20, 30, 55, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cancha-admin-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 255, 255, 0.1);
+}
+
+.cancha-admin-img {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.cancha-admin-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cancha-admin-card:hover .cancha-admin-img img {
+    transform: scale(1.1);
+}
+
+.cancha-admin-status {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.cancha-admin-status.disponible {
+    background: rgba(40, 167, 69, 0.9);
+    color: white;
+}
+
+.cancha-admin-status.mantenimiento {
+    background: rgba(255, 193, 7, 0.9);
+    color: #000;
+}
+
+.cancha-admin-status.reservado {
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+}
+
+.cancha-admin-info {
+    padding: 1.2rem;
+}
+
+.cancha-admin-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.cancha-admin-tipo {
+    display: inline-block;
+    background: rgba(0, 255, 255, 0.2);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    color: #0ff;
+    margin-bottom: 0.8rem;
+}
+
+.cancha-admin-descripcion {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.cancha-admin-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+}
+
+.detail-item i {
+    color: #0ff;
+}
+
+.detail-item .precio {
+    font-weight: 600;
+    color: #0ff;
+}
+
+.cancha-admin-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.cancha-admin-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.btn-admin-edit {
+    background: rgba(0, 255, 255, 0.2);
+    color: #0ff;
+}
+
+.btn-admin-edit:hover {
+    background: rgba(0, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-admin-delete {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+}
+
+.btn-admin-delete:hover {
+    background: rgba(220, 53, 69, 0.4);
+    transform: translateY(-2px);
+}
+
+.empty-canchas {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(20, 30, 55, 0.7);
+    border-radius: 25px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.empty-canchas i {
+    font-size: 4rem;
+    color: #0ff;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.empty-canchas h3 {
+    margin-bottom: 0.5rem;
+}
+
+.empty-canchas p {
+    color: #aaa;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .canchas-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .canchas-search {
+        width: 100%;
+    }
+    
+    .canchas-search input {
+        flex: 1;
+    }
+    
+    .canchas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cancha-admin-details {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .cancha-admin-actions {
+        flex-direction: column;
+    }
+}

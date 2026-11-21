@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Admin - Formulario Cancha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-futbol"></i>
+                <h3>SportReserve</h3>
+                <p>Panel Admin</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a th:href="@{/admin/usuarios}"><i class="fas fa-users"></i> Usuarios</a></li>
+                    <li><a th:href="@{/admin/canchas}" class="active"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+                    <li><a th:href="@{/admin/reservas}"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+                    <li><a th:href="@{/admin/eventos}"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+                    <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 th:if="${cancha.id == null}"><i class="fas fa-plus-circle"></i> Nueva Cancha</h1>
+                <h1 th:if="${cancha.id != null}"><i class="fas fa-edit"></i> Editar Cancha</h1>
+            </div>
+
+            <div class="admin-form-container">
+                <form th:action="${cancha.id == null ? '/admin/canchas/guardar' : '/admin/canchas/actualizar/' + cancha.id}" 
+                      th:object="${cancha}" method="post" class="admin-form">
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Nombre de la Cancha</label>
+                        <input type="text" th:field="*{nombre}" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-filter"></i> Tipo de Deporte</label>
+                            <select th:field="*{tipo}" required>
+                                <option value="Fútbol">Fútbol</option>
+                                <option value="Tenis">Tenis</option>
+                                <option value="Básquet">Básquet</option>
+                                <option value="Vóley">Vóley</option>
+                                <option value="Paddle">Paddle</option>
+                                <option value="Frontón">Frontón</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-dollar-sign"></i> Precio por Hora</label>
+                            <input type="number" step="0.01" th:field="*{precioHora}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Capacidad</label>
+                            <input type="number" th:field="*{capacidad}" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> URL de la Imagen</label>
+                            <input type="text" th:field="*{imagenUrl}" placeholder="/img/canchas/nombre.jpg">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Descripción</label>
+                        <textarea rows="4" th:field="*{descripcion}" placeholder="Descripción de la cancha..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-circle"></i> Estado</label>
+                        <select th:field="*{estado}">
+                            <option value="DISPONIBLE">Disponible</option>
+                            <option value="MANTENIMIENTO">Mantenimiento</option>
+                            <option value="RESERVADO">Reservado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-guardar"><i class="fas fa-save"></i> Guardar Cancha</button>
+                        <a th:href="@{/admin/canchas}" class="btn-cancelar"><i class="fas fa-times"></i> Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

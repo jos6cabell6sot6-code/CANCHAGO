@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve | Admin - Formulario Evento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-futbol"></i>
+                <h3>SportReserve</h3>
+                <p>Panel Admin</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a th:href="@{/admin/usuarios}"><i class="fas fa-users"></i> Usuarios</a></li>
+                    <li><a th:href="@{/admin/canchas}"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+                    <li><a th:href="@{/admin/reservas}"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+                    <li><a th:href="@{/admin/eventos}" class="active"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+                    <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 th:if="${evento.id == null}"><i class="fas fa-plus-circle"></i> Nuevo Evento</h1>
+                <h1 th:if="${evento.id != null}"><i class="fas fa-edit"></i> Editar Evento</h1>
+            </div>
+
+            <div class="admin-form-container">
+                <form th:action="${evento.id == null ? '/admin/eventos/guardar' : '/admin/eventos/actualizar/' + evento.id}" 
+                      th:object="${evento}" method="post" class="admin-form">
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Título del Evento</label>
+                        <input type="text" th:field="*{titulo}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Descripción</label>
+                        <textarea rows="4" th:field="*{descripcion}" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-day"></i> Fecha del Evento</label>
+                            <input type="date" th:field="*{fechaEvento}" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Hora de Inicio</label>
+                            <input type="time" th:field="*{horaInicio}" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Hora de Fin</label>
+                            <input type="time" th:field="*{horaFin}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Ubicación</label>
+                            <input type="text" th:field="*{ubicacion}" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Capacidad</label>
+                            <input type="number" th:field="*{capacidad}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> URL de la Imagen</label>
+                        <input type="text" th:field="*{imagenUrl}" placeholder="/img/eventos/nombre.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-circle"></i> Estado</label>
+                        <select th:field="*{estado}">
+                            <option value="PROXIMO">Próximo</option>
+                            <option value="EN_CURSO">En Curso</option>
+                            <option value="FINALIZADO">Finalizado</option>
+                            <option value="CANCELADO">Cancelado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-guardar"><i class="fas fa-save"></i> Guardar Evento</button>
+                        <a th:href="@{/admin/eventos}" class="btn-cancelar"><i class="fas fa-times"></i> Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

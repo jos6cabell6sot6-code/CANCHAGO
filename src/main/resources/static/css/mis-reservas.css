@@ -1,0 +1,332 @@
+
+/* ==========================================
+   CANCHA LA 10 - MIS RESERVAS
+   Tema claro: Blanco, gris y rojo
+========================================== */
+
+/* CONTENIDO PRINCIPAL */
+main {
+    background: #f5f6f8;
+    min-height: 75vh;
+    padding: 45px 20px 60px;
+    color: #202124;
+}
+
+/* CONTENEDOR */
+.container-reservas {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* TÍTULO PRINCIPAL */
+.container-reservas > h2 {
+    text-align: center;
+    color: #171717;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 35px;
+    text-transform: uppercase;
+}
+
+.container-reservas > h2 i {
+    color: #f22635;
+    margin-right: 8px;
+}
+
+.container-reservas > h2 span {
+    color: #f22635;
+}
+
+/* LISTADO DE RESERVAS */
+.reservas-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* TARJETAS */
+.glass-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-left: 5px solid #f22635;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* ESTADOS */
+.reserva-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.reserva-status.PENDIENTE {
+    color: #b77900;
+    background: #fff5d9;
+    border: 1px solid #f3d58a;
+}
+
+.reserva-status.CONFIRMADA {
+    color: #168348;
+    background: #e7f8ee;
+    border: 1px solid #a9e5bf;
+}
+
+.reserva-status.FINALIZADA {
+    color: #2563a8;
+    background: #eaf3ff;
+    border: 1px solid #b8d5fa;
+}
+
+.reserva-status.ANULADA {
+    color: #e32636;
+    background: #fff0f1;
+    border: 1px solid #ffc5ca;
+}
+
+/* INFORMACIÓN */
+.reserva-info h3 {
+    color: #171717;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 20px;
+}
+
+.reserva-info h3 i {
+    color: #f22635;
+    margin-right: 7px;
+}
+
+.reserva-info p {
+    color: #686868;
+    font-size: 14px;
+    margin: 13px 0;
+    line-height: 1.6;
+}
+
+.reserva-info p strong {
+    color: #292929;
+    font-weight: 700;
+}
+
+.reserva-info p i {
+    color: #f22635;
+    margin-right: 5px;
+}
+
+/* MONTO TOTAL */
+.reserva-info .monto {
+    color: #f22635;
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 18px;
+}
+
+.reserva-info .monto strong {
+    color: #202020;
+}
+
+/* BOTONES */
+.reserva-acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    align-items: stretch;
+}
+
+.reserva-acciones form {
+    flex: 1;
+    display: flex;
+    margin: 0;
+}
+
+/* BOTÓN PAGAR */
+.btn-pagar {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 18px;
+    background: #f22635;
+    color: #ffffff;
+    border: 1px solid #f22635;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.btn-pagar:hover {
+    background: #d71929;
+    border-color: #d71929;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* BOTÓN ANULAR */
+.btn-cancelar {
+    flex: 1;
+    padding: 13px 18px;
+    background: #ffffff;
+    color: #f22635;
+    border: 1px solid #f22635;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar:hover {
+    background: #f22635;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* MENSAJES */
+.alert-success,
+.alert-error {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alert-success {
+    color: #168348;
+    background: #e7f8ee;
+    border: 1px solid #b5e7c6;
+}
+
+.alert-error {
+    color: #d71929;
+    background: #fff0f1;
+    border: 1px solid #ffc5ca;
+}
+
+/* SIN RESERVAS */
+.sin-reservas {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 55px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.sin-reservas > i {
+    color: #f22635;
+    margin-bottom: 20px;
+}
+
+.sin-reservas h3 {
+    color: #202020;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.sin-reservas p {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* BOTÓN RESERVAR */
+.btn-reservar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 25px;
+    background: #f22635;
+    color: #ffffff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.btn-reservar:hover {
+    background: #d71929;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* TABLETS */
+@media (max-width: 768px) {
+
+    main {
+        padding: 35px 15px 45px;
+    }
+
+    .reservas-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .container-reservas > h2 {
+        font-size: 25px;
+    }
+
+    .glass-card {
+        padding: 22px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+
+    main {
+        padding: 25px 12px 35px;
+    }
+
+    .container-reservas > h2 {
+        font-size: 22px;
+    }
+
+    .glass-card {
+        padding: 18px;
+    }
+
+    .reserva-info h3 {
+        font-size: 19px;
+    }
+
+    .reserva-acciones {
+        flex-direction: column;
+    }
+
+    .reserva-acciones form {
+        width: 100%;
+    }
+
+    .btn-pagar,
+    .btn-cancelar {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 44px;
+    }
+}
