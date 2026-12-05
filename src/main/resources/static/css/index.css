@@ -45,7 +45,7 @@
 .cg-home .hero-section {
     position: relative;
     isolation: isolate;
-    min-height: 650px;
+    min-height: 550px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -59,10 +59,10 @@
         linear-gradient(
             90deg,
             rgba(5, 18, 10, .97) 0%,
-            rgba(5, 18, 10, .88) 45%,
+            rgba(5, 18, 10, .77) 45%,
             rgba(5, 18, 10, .48) 100%
         ),
-        url('../img/canchas/banner.jpg') center 55% / cover no-repeat,
+        url('../img/galeria/cancha-futbol.jpg') center 55% / cover no-repeat,
         #07140d;
 }
 
@@ -261,6 +261,12 @@
     margin: auto;
     padding: 65px clamp(20px, 5vw, 65px);
 }
+.cg-home .cg-deportes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; }
+.cg-home .cg-deportes-grid a { display: grid; background: #f2f7f2; border-radius: .85rem; overflow: hidden; text-decoration: none; color: #103c26; border: 1px solid #cbdfd0; }
+.cg-home .cg-deportes-grid img { display: block; width: 100%; height: 9.5rem; object-fit: cover; background: #dce8dd; }
+.cg-home .cg-deportes-grid a > span { display: grid; gap: .15rem; padding: .7rem .9rem; }
+.cg-home .cg-deportes-grid a:hover { border-color: #11834b; background: #e7f4e9; }
+.cg-home .cg-deportes-grid small { color: #146645; }
 
 .cg-home .section-heading {
     display: flex;

@@ -128,35 +128,28 @@ public class WebController {
             Usuario usuario = usuarioService.buscarPorId(usuarioId)
                     .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
-            System.out.println("=== ACTUALIZANDO PERFIL ===");
-            System.out.println("ID: " + usuario.getId());
-            System.out.println("DNI: " + usuario.getDni());
-            System.out.println("Nuevos nombres: " + nombres);
-            System.out.println("Nuevos apellidos: " + apellidos);
-            System.out.println("Nuevo email: " + email);
-
-            // Actualizar campos
-            usuario.setNombres(nombres.toUpperCase());
-            usuario.setApellidos(apellidos.toUpperCase());
-            usuario.setEmail(email);
-            usuario.setTelefono(telefono);
+            Usuario cambios = new Usuario();
+            cambios.setNombres(nombres.toUpperCase());
+            cambios.setApellidos(apellidos.toUpperCase());
+            cambios.setEmail(email);
+            cambios.setTelefono(telefono);
+            cambios.setFechaNacimiento(usuario.getFechaNacimiento());
 
             if (fechaNacimientoStr != null && !fechaNacimientoStr.isEmpty()) {
-                usuario.setFechaNacimiento(LocalDate.parse(fechaNacimientoStr));
+                cambios.setFechaNacimiento(LocalDate.parse(fechaNacimientoStr));
             }
 
             // Cambiar contraseña si se proporcionó una nueva
             if (password != null && !password.isEmpty()) {
                 if (password.length() >= 6) {
-                    usuario.setPassword(password); // Sin encriptar por ahora
-                    System.out.println("Contraseña actualizada");
+                    cambios.setPassword(password);
                 } else {
                     redirectAttributes.addFlashAttribute("error", "La contraseña debe tener al menos 6 caracteres");
                     return "redirect:/perfil";
                 }
             }
 
-            usuarioService.actualizarUsuario(usuario.getId(), usuario);
+            usuarioService.actualizarUsuario(usuario.getId(), cambios);
 
             System.out.println(" Perfil actualizado exitosamente");
             redirectAttributes.addFlashAttribute("success", "Perfil actualizado exitosamente");

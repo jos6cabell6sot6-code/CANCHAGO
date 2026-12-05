@@ -22,7 +22,7 @@ public class CanchaGoApplication extends SpringBootServletInitializer {
         System.out.println("========================================");
         System.out.println("          CANCHAGO INICIADO 🚀");
         System.out.println("          URL: http://localhost:8081");
-        System.out.println("          BASE DE DATOS: CANCHAGO");
+        System.out.println("          CANCHAGO 2.6");
         System.out.println("========================================");
     }
 }

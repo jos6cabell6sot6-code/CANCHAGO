@@ -22,118 +22,20 @@
           href="${pageContext.request.contextPath}/css/styles.css">
 
     <!-- Estilos compartidos del panel administrativo -->
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/admin/dashboard.css">
+
 
     <!-- Estilos exclusivos de Gestión de Usuarios -->
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin/usuarios.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
 </head>
 
-<body class="admin-body">
+<body class="admin-body cg-admin">
 
 <div class="admin-container">
 
     <!-- BARRA LATERAL -->
-    <aside class="admin-sidebar">
-
-        <div class="sidebar-header">
-            <i class="fas fa-futbol"></i>
-            <h3>Cancha<span>GO</span></h3>
-            <p>Panel Administrativo</p>
-        </div>
-
-        <nav class="sidebar-nav">
-            <ul>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/dashboard">
-                        <i class="fas fa-gauge-high"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/usuarios" class="active">
-                        <i class="fas fa-users"></i>
-                        <span>Usuarios</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas">
-                        <i class="fas fa-futbol"></i>
-                        <span>Canchas</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/sedes">
-                        <i class="fas fa-building"></i>
-                        <span>Sedes</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/reservas">
-                        <i class="fas fa-calendar-check"></i>
-                        <span>Reservas</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/horarios">
-                        <i class="fas fa-clock"></i>
-                        <span>Gestión de Horarios</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/eventos">
-                        <i class="fas fa-calendar-days"></i>
-                        <span>Eventos</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/pos">
-                        <i class="fas fa-cash-register"></i>
-                        <span>Punto de Venta (POS)</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/productos">
-                        <i class="fas fa-box"></i>
-                        <span>Inventario</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas/nueva">
-                        <i class="fas fa-circle-plus"></i>
-                        <span>Insertar Cancha</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/registro">
-                        <i class="fas fa-user-plus"></i>
-                        <span>Insertar Usuario</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/logout">
-                        <i class="fas fa-right-from-bracket"></i>
-                        <span>Cerrar Sesión</span>
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
-
-    </aside>
+    <jsp:include page="../includes/admin-nav.jsp" />
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="admin-main users-page">
@@ -251,26 +153,17 @@
                                     <!-- ACCIONES -->
                                     <td class="user-actions">
 
-                                        <c:if test="${u.activo}">
-                                            <a
-                                                href="${pageContext.request.contextPath}/admin/usuarios/desactivar/${u.id}"
-                                                class="btn-action btn-disable"
-                                                onclick="return confirm('¿Desactivar este usuario?')">
-
-                                                <i class="fas fa-ban"></i>
-                                                Desactivar
-                                            </a>
-                                        </c:if>
-
-                                        <c:if test="${not u.activo}">
-                                            <a
-                                                href="${pageContext.request.contextPath}/admin/usuarios/activar/${u.id}"
-                                                class="btn-action btn-edit"
-                                                onclick="return confirm('¿Activar este usuario?')">
-
-                                                <i class="fas fa-check-circle"></i>
-                                                Activar
-                                            </a>
+                                        <a class="cg-v2-button" href="${pageContext.request.contextPath}/admin/usuarios/${u.id}/editar">Editar</a>
+                                        <c:if test="${u.rol != 'ADMIN'}">
+                                            <form method="post" action="${pageContext.request.contextPath}/admin/usuarios/${u.id}/estado">
+                                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                                <input type="hidden" name="activo" value="${not u.activo}">
+                                                <button class="cg-v2-button cg-v2-secondary">${u.activo ? 'Desactivar' : 'Reactivar'}</button>
+                                            </form>
+                                            <form method="post" action="${pageContext.request.contextPath}/admin/usuarios/${u.id}/eliminar" onsubmit="return confirm('¿Eliminar esta cuenta sin historial?')">
+                                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                                <button class="cg-v2-button cg-v2-danger">Eliminar</button>
+                                            </form>
                                         </c:if>
 
                                     </td>
@@ -315,7 +208,8 @@
 
         </section>
 
-    </main>
+        <jsp:include page="../includes/footer-content.jsp" />
+</main>
 
 </div>
 

@@ -7,6 +7,8 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.canchago.model.Usuario;
 import com.canchago.repository.UsuarioRepository;
@@ -22,11 +24,22 @@ public class SecurityConfig {
     }
 
     @Bean
+    public PasswordEncoder passwordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+    @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http
-            // CSRF deshabilitado temporalmente
-            .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf.requireCsrfProtectionMatcher(request -> {
+                if (java.util.Set.of("GET", "HEAD", "TRACE", "OPTIONS").contains(request.getMethod())) return false;
+                String ruta = request.getServletPath();
+                return ruta.startsWith("/api/pos/") || ruta.startsWith("/admin/ventas/")
+                        || ruta.startsWith("/admin/usuarios/") || ruta.startsWith("/admin/agenda/") || ruta.startsWith("/admin/cierre-caja/")
+                        || ruta.startsWith("/admin/cajeros/") || ruta.startsWith("/reservas/") || ruta.startsWith("/pago/")
+                        || ruta.equals("/login") || ruta.equals("/registrar") || ruta.equals("/perfil/actualizar");
+            }))
 
             // ==========================================
             // CONFIGURACIÓN DE ACCESO
@@ -36,7 +49,8 @@ public class SecurityConfig {
                 // Permitir FORWARD y ERROR
                 .dispatcherTypeMatchers(
                     jakarta.servlet.DispatcherType.FORWARD,
-                    jakarta.servlet.DispatcherType.ERROR
+                    jakarta.servlet.DispatcherType.ERROR,
+                    jakarta.servlet.DispatcherType.INCLUDE
                 ).permitAll()
 
                 // Archivos estáticos
@@ -62,15 +76,34 @@ public class SecurityConfig {
 
                     new AntPathRequestMatcher("/api/consultar-dni"),
                     new AntPathRequestMatcher("/canchas"),
-                    new AntPathRequestMatcher("/api/pos/**")
+                    new AntPathRequestMatcher("/eventos"),
+                    new AntPathRequestMatcher("/galeria"),
+                    new AntPathRequestMatcher("/precios"),
+                    new AntPathRequestMatcher("/contacto")
                 ).permitAll()
 
                 // ==========================================
                 // ADMINISTRACIÓN
                 // ==========================================
                 .requestMatchers(
-                    new AntPathRequestMatcher("/admin/**")
+                    new AntPathRequestMatcher("/admin/facturas/generar/**"),
+                    new AntPathRequestMatcher("/admin/facturas/boleta/**")
+                ).denyAll()
+                .requestMatchers(new AntPathRequestMatcher("/admin/cierre-caja/**")).hasRole("CAJERO")
+                .requestMatchers(
+                    new AntPathRequestMatcher("/api/pos/**"),
+                    new AntPathRequestMatcher("/admin/pos/**"),
+                    new AntPathRequestMatcher("/admin/agenda/**"),
+                    new AntPathRequestMatcher("/admin/reservas", "GET"),
+                    new AntPathRequestMatcher("/admin/mi-turno"),
+                    new AntPathRequestMatcher("/admin/ventas/**"),
+                    new AntPathRequestMatcher("/admin/facturas/**")
                 ).hasAnyRole("ADMIN", "CAJERO")
+                .requestMatchers(
+                    new AntPathRequestMatcher("/admin/**")
+                ).hasRole("ADMIN")
+                .requestMatchers(new AntPathRequestMatcher("/reservas/**"), new AntPathRequestMatcher("/mis-reservas/**"),
+                        new AntPathRequestMatcher("/pago/**")).hasRole("CLIENTE")
 
                 // Todas las demás páginas requieren login
                 .anyRequest().authenticated()
@@ -153,7 +186,8 @@ public class SecurityConfig {
                 if ("ADMIN".equals(usuario.getRol().name())
                         || "CAJERO".equals(usuario.getRol().name())) {
 
-                    response.sendRedirect("/admin/dashboard");
+                    response.sendRedirect(request.getContextPath() +
+                            ("CAJERO".equals(usuario.getRol().name()) ? "/admin/mi-turno" : "/admin/dashboard"));
 
                 } else {
 

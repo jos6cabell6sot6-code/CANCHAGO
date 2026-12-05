@@ -7,5 +7,7 @@ import java.util.List;
 
 @Repository
 public interface PagoRepository extends JpaRepository<Pago, Long> {
-    List<Pago> findByReservaId(Long reservaId);
+    java.util.Optional<Pago> findByClaveCobro(String claveCobro);
+    List<Pago> findByEstadoAndFechaPagoGreaterThanEqualAndFechaPagoLessThan(
+        Pago.EstadoPago estado, java.time.LocalDateTime desde, java.time.LocalDateTime hasta);
 }

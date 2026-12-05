@@ -265,10 +265,5 @@
     </section>
 
 
-    <!-- =========================================
-         NEWSLETTER
-    ========================================== -->
-
-    <section class="newsletter-section">
-
-        <div class="newsletter
+</main>
+<jsp:include page="includes/footer.jsp" />

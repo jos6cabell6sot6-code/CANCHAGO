@@ -277,9 +277,10 @@
         }
 
     </style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
 </head>
 
-<body class="auth-body">
+<body class="auth-body cg-auth-page">
 
 <div class="auth-container">
 

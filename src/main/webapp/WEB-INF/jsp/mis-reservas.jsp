@@ -1,181 +1,35 @@
-
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <jsp:include page="includes/header.jsp" />
-
-<link rel="stylesheet"
-      href="${pageContext.request.contextPath}/css/mis-reservas.css">
-
-<main>
-    <section class="container-reservas">
-
-        <h2>
-            <i class="fas fa-calendar-check"></i>
-            Mis <span>Reservas</span>
-        </h2>
-
-        <%-- MENSAJE DE ÉXITO --%>
-        <c:if test="${not empty success}">
-            <div class="alert-success">
-                <i class="fas fa-check-circle"></i>
-                ${success}
-            </div>
-        </c:if>
-
-        <%-- MENSAJE DE ERROR --%>
-        <c:if test="${not empty error}">
-            <div class="alert-error">
-                <i class="fas fa-exclamation-circle"></i>
-                ${error}
-            </div>
-        </c:if>
-
-        <c:choose>
-
-            <%-- EXISTEN RESERVAS --%>
-            <c:when test="${not empty reservas}">
-
-                <div class="reservas-lista">
-
-                    <c:forEach var="reserva" items="${reservas}">
-
-                        <div class="glass-card">
-
-                            <%-- ESTADO DE LA RESERVA --%>
-                            <div class="reserva-status ${reserva.estado}">
-
-                                <c:choose>
-                                    <c:when test="${reserva.estado == 'PENDIENTE'}">
-                                        <i class="fas fa-clock"></i>
-                                        Pendiente
-                                    </c:when>
-
-                                    <c:when test="${reserva.estado == 'CONFIRMADA'}">
-                                        <i class="fas fa-check-circle"></i>
-                                        Confirmada
-                                    </c:when>
-
-                                    <c:when test="${reserva.estado == 'FINALIZADA'}">
-                                        <i class="fas fa-flag-checkered"></i>
-                                        Finalizada
-                                    </c:when>
-
-                                    <c:when test="${reserva.estado == 'ANULADA'}">
-                                        <i class="fas fa-times-circle"></i>
-                                        Anulada
-                                    </c:when>
-
-                                    <c:otherwise>
-                                        ${reserva.estado}
-                                    </c:otherwise>
-                                </c:choose>
-
-                            </div>
-
-                            <%-- INFORMACIÓN DE LA RESERVA --%>
-                            <div class="reserva-info">
-
-                                <h3>
-                                    <i class="fas fa-futbol"></i>
-                                    ${reserva.cancha.nombre}
-                                </h3>
-
-                                <p>
-                                    <strong>
-                                        <i class="fas fa-calendar-day"></i>
-                                        Fecha:
-                                    </strong>
-                                    ${reserva.fechaReserva.dayOfMonth}/${reserva.fechaReserva.monthValue}/${reserva.fechaReserva.year}
-                                </p>
-
-                                <p>
-                                    <strong>
-                                        <i class="fas fa-clock"></i>
-                                        Horario:
-                                    </strong>
-                                    ${reserva.horaInicio} - ${reserva.horaFin}
-                                </p>
-
-                                <p class="monto">
-                                    <strong>
-                                        <i class="fas fa-money-bill-wave"></i>
-                                        Total:
-                                    </strong>
-                                    S/ ${reserva.montoTotal}
-                                </p>
-
-                            </div>
-
-                            <%-- BOTONES DE ACCIÓN --%>
-                            <div class="reserva-acciones">
-
-                                <%-- PAGAR --%>
-                                <c:if test="${reserva.estado == 'PENDIENTE'}">
-
-                                    <a href="${pageContext.request.contextPath}/pago/${reserva.id}"
-                                       class="btn-pagar">
-                                        <i class="fas fa-credit-card"></i>
-                                        Pagar
-                                    </a>
-
-                                </c:if>
-
-                                <%-- ANULAR --%>
-                                <c:if test="${reserva.estado == 'PENDIENTE' or reserva.estado == 'CONFIRMADA'}">
-
-                                    <form action="${pageContext.request.contextPath}/reservas/cancelar/${reserva.id}"
-                                          method="post"
-                                          onsubmit="return confirm('¿Estás seguro de que deseas anular esta reserva?');">
-
-                                        <button type="submit" class="btn-cancelar">
-                                            <i class="fas fa-times-circle"></i>
-                                            Anular
-                                        </button>
-
-                                    </form>
-
-                                </c:if>
-
-                            </div>
-
-                        </div>
-
-                    </c:forEach>
-
-                </div>
-
-            </c:when>
-
-            <%-- NO EXISTEN RESERVAS --%>
-            <c:otherwise>
-
-                <div class="sin-reservas">
-
-                    <i class="fas fa-calendar-times fa-3x"></i>
-
-                    <h3>No tienes reservas registradas</h3>
-
-                    <p>
-                        Aún no tienes ninguna reserva registrada.
-                        ¡Reserva tu cancha y disfruta tu partido!
-                    </p>
-
-                    <a href="${pageContext.request.contextPath}/reservas"
-                       class="btn-reservar">
-
-                        <i class="fas fa-calendar-plus"></i>
-                        Reservar ahora
-
-                    </a>
-
-                </div>
-
-            </c:otherwise>
-
-        </c:choose>
-
-    </section>
-</main>
-
-<jsp:include page="includes/footer.jsp" />
+<main class="cg-v2-page cg-mis-reservas">
+<header class="cg-operacion-hero"><p class="cg-eyebrow">MI CUENTA</p><h1>Mis reservas</h1><p>Consulta tus turnos, pagos y documentos.</p>
+<a class="cg-v2-button" href="${pageContext.request.contextPath}/reservas">Nueva reserva</a></header>
+<c:if test="${not empty success}"><p class="cg-caja-aviso" role="status"><c:out value="${success}"/></p></c:if>
+<c:if test="${not empty error}"><p class="cg-caja-aviso is-warning" role="alert"><c:out value="${error}"/></p></c:if>
+<c:if test="${empty reservas}"><section class="cg-v2-card"><h2>Todavía no tienes reservas</h2><p>Elige una cancha y consulta los horarios disponibles.</p></section></c:if>
+<div class="cg-turnos-grid">
+<c:forEach items="${reservas}" var="r">
+<article class="cg-v2-card cg-turno-card cg-fase-${r.estiloEstado}">
+<p class="cg-turno-etiqueta"><c:out value="${r.estadoVisible}"/></p>
+<h2><c:out value="${r.cancha.nombre}"/></h2>
+<p class="cg-turno-meta">#${r.id} · ${r.fechaReserva} · ${r.horaInicio}–${r.horaFin}</p>
+<c:if test="${r.asistencia == 'NO_ASISTIO'}"><p class="cg-turno-meta">No asistió · pago conservado</p></c:if>
+<dl><div><dt>Alquiler</dt><dd>S/ <fmt:formatNumber value="${r.montoTotal}" minFractionDigits="2"/></dd></div>
+<div><dt>Abonado</dt><dd>S/ <fmt:formatNumber value="${r.abonado}" minFractionDigits="2"/></dd></div>
+<c:if test="${r.activa and r.asistencia != 'NO_ASISTIO'}"><div><dt>Saldo de alquiler</dt><dd>S/ <fmt:formatNumber value="${r.saldoAlquiler}" minFractionDigits="2"/></dd></div></c:if></dl>
+<c:if test="${r.anulada and r.conAbono}"><p>El pago queda en el historial; no se ha procesado una devolución automática.</p></c:if>
+<c:if test="${not empty r.venceEn and r.activa}"><p>Anticipo hasta ${r.venceEn.toLocalDate()} a las ${r.venceEn.toLocalTime().withNano(0)} (Lima).</p></c:if>
+<c:if test="${r.cambiosCliente}"><p>Puedes modificar o anular hasta ${r.limiteCambios.toLocalDate()} a las ${r.limiteCambios.toLocalTime()} (Lima).</p></c:if>
+<div class="cg-turno-acciones">
+<a class="cg-v2-button" href="${pageContext.request.contextPath}/pago/${r.id}">Pagos y documentos</a>
+<c:if test="${r.cambiosCliente}">
+<a class="cg-v2-button cg-v2-secondary" href="${pageContext.request.contextPath}/reservas/${r.id}/editar">Modificar</a>
+<form method="post" action="${pageContext.request.contextPath}/reservas/cancelar/${r.id}" onsubmit="return confirm('¿Anular la reserva? Si abonaste, la devolución no es automática.')">
+<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+<button class="cg-v2-button cg-agenda-anular" type="submit">Anular</button></form>
+</c:if>
+</div></article>
+</c:forEach>
+</div>
+</main><jsp:include page="includes/footer.jsp" />

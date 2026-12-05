@@ -112,8 +112,8 @@
 
                     <div
                         class="cancha-card-3d"
-                        data-tipo="${cancha.tipo}"
-                        data-nombre="${cancha.nombre}">
+                        data-tipo="<c:out value='${cancha.tipo}'/>"
+                        data-nombre="<c:out value='${cancha.nombre}'/>">
 
                         <!-- IMAGEN -->
                         <div class="cancha-img">
@@ -168,11 +168,12 @@
                             </div>
 
                             <!-- RESERVAR -->
+                            <c:set var="esPersonal" value="${pageContext.request.isUserInRole('CAJERO') or pageContext.request.isUserInRole('ADMIN')}"/>
                             <a
-                                href="${pageContext.request.contextPath}/reservas"
+                                href="${pageContext.request.contextPath}${esPersonal ? '/admin/agenda' : '/reservas'}?canchaId=${cancha.id}"
                                 class="btn-reservar">
 
-                                Reservar ahora
+                                ${esPersonal ? 'Ver agenda' : 'Reservar ahora'}
                                 <i class="fas fa-arrow-right"></i>
 
                             </a>
@@ -235,7 +236,7 @@
                 <div class="servicio-item">
 
                     <div class="servicio-icon">
-                        <i class="fas fa-whistle"></i>
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4a5 5 0 1 1 5 5H8a5 5 0 0 1-5-5Zm13-8 1-2m3 5 2-1"/><circle cx="12" cy="12" r="1"/></svg>
                     </div>
 
                     <h3>Arbitraje</h3>
@@ -320,6 +321,7 @@ const canchas = document.querySelectorAll('.cancha-card-3d');
 const searchInput = document.getElementById('searchInput');
 
 let tipoSeleccionado = 'todos';
+const normalizarDeporte = valor => (valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
 function filtrarCanchas() {
 
@@ -329,12 +331,12 @@ function filtrarCanchas() {
 
     canchas.forEach(cancha => {
 
-        const tipo = (cancha.dataset.tipo || '').toLowerCase();
+        const tipo = normalizarDeporte(cancha.dataset.tipo);
         const nombre = (cancha.dataset.nombre || '').toLowerCase();
 
         const coincideTipo =
             tipoSeleccionado === 'todos' ||
-            tipo === tipoSeleccionado.toLowerCase();
+            tipo === normalizarDeporte(tipoSeleccionado);
 
         const coincideTexto = nombre.includes(texto);
 
@@ -375,9 +377,13 @@ filterBtns.forEach(btn => {
 
     btn.addEventListener('click', function() {
 
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
 
         this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
 
         tipoSeleccionado = this.dataset.tipo;
 
@@ -391,7 +397,10 @@ filterBtns.forEach(btn => {
 searchInput.addEventListener('input', filtrarCanchas);
 
 /* EJECUTAR AL CARGAR */
-filtrarCanchas();
+const inicial = normalizarDeporte(new URLSearchParams(location.search).get('deporte')) || 'todos';
+const filtroInicial = Array.from(filterBtns).find(b => normalizarDeporte(b.dataset.tipo) === inicial);
+if (filtroInicial) filtroInicial.click();
+else filterBtns[0].click();
 
 </script>
 

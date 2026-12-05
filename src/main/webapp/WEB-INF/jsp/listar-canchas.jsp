@@ -56,61 +56,6 @@
     </section>
 </main>
 
-<style>
-.admin-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-.admin-table th {
-    background: rgba(0, 255, 255, 0.1);
-    color: #0ff;
-}
-.badge-tipo {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    background: rgba(0,255,255,0.2);
-    font-size: 0.8rem;
-}
-.estado-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 600;
-}
-.estado-badge.DISPONIBLE {
-    background: rgba(40,167,69,0.2);
-    color: #28a745;
-}
-.estado-badge.MANTENIMIENTO {
-    background: rgba(255,193,7,0.2);
-    color: #ffc107;
-}
-.precio {
-    color: #0ff;
-    font-weight: 600;
-}
-.btn-primary {
-    background: linear-gradient(135deg, #0ff, #0a7);
-    border: none;
-    padding: 12px 25px;
-    border-radius: 40px;
-    color: #000;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-}
-.btn-secondary {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(0,255,255,0.3);
-    padding: 12px 25px;
-    border-radius: 40px;
-    color: #fff;
-    text-decoration: none;
-    display: inline-block;
-}
-</style>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/vistas/listar-canchas-1.css">
 
 <jsp:include page="includes/footer.jsp" />

@@ -1,0 +1,28 @@
+.cg-agenda { display: grid; gap: 1.15rem; }
+.cg-agenda-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.cg-agenda-heading h1 { margin: .25rem 0; }
+.cg-agenda-heading p { margin: .35rem 0; }
+.cg-agenda h2 small { display: inline-block; font-size: .7em; color: var(--cg-muted); font-weight: 500; }
+.cg-agenda-filtros { display: flex; align-items: flex-end; gap: .8rem; flex-wrap: wrap; }
+.cg-agenda-filtros label { display: grid; gap: .35rem; }
+.cg-agenda-filtros input, .cg-agenda-filtros select { min-height: 2.5rem; max-width: 100%; border: 1px solid var(--cg-line); border-radius: .45rem; padding: .4rem .65rem; background: white; }
+.cg-agenda-turnos { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; list-style: none; }
+.cg-agenda-turnos li { border: 1px solid currentColor; border-radius: .55rem; padding: .42rem .6rem; font-size: .88rem; }
+.cg-agenda-turnos li span { padding-left: .2rem; }
+.cg-agenda-turnos .turno-Libre { color: #125536; background: #e8f6ea; padding: 0; }
+.cg-agenda-turnos .turno-Ocupado { color: #8e2732; background: #fbe9eb; }
+.cg-agenda-turnos .turno-Bloqueado, .cg-agenda-turnos .turno-Pasado { color: #4a5450; background: #edf0ee; }
+.cg-agenda-elegir { display: block; padding: .42rem .6rem; font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; }
+.cg-agenda-elegir:hover, .cg-agenda-elegir:focus-visible { background: #ccebd5; }
+.cg-agenda-aviso { margin: 0; padding: .8rem 1rem; border-radius: .55rem; color: #0c5231; background: #e5f5ea; }
+.cg-agenda-error { color: #8e2732; background: #fbe9eb; }
+.cg-agenda caption { text-align: left; padding: .65rem 0; font-weight: 700; }
+.cg-agenda-gestionar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .4rem; }
+.cg-agenda .cg-agenda-anular { background: #fbe9eb; color: #8e2732; box-shadow: inset 0 0 0 1px #e2b0b6; }
+.cg-agenda .cg-agenda-anular:hover { background: #f6dadd; }
+.cg-agenda-cancha { display: flex; align-items: center; gap: .9rem; margin-bottom: .65rem; }
+.cg-agenda-cancha img { display: block; width: clamp(64px, 14vw, 124px); height: 76px; object-fit: cover; border-radius: .65rem; background: #e8f1eb; }
+.cg-agenda-cancha h2 { margin: .2rem 0; }
+.cg-paso { color: #146645; font-size: .76rem; font-weight: 750; letter-spacing: .075em; margin: .15rem 0; }
+.cg-agenda #reserva-presencial { scroll-margin-top: 1rem; border-top: 3px solid #12734e; }
+.cg-agenda-elegir:focus-visible { outline: 2px solid #075033; outline-offset: 2px; }

@@ -31,26 +31,64 @@ public class VentaService {
 
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public Venta procesarVenta(CarritoDTO carrito) {
+        return procesarVenta(carrito, null);
+    }
+
+    @Transactional(isolation = Isolation.SERIALIZABLE)
+    public Venta procesarVenta(CarritoDTO carrito, com.canchago.model.Usuario operador) {
+        if (carrito.getClaveOperacion() == null || carrito.getClaveOperacion().length() != 36) {
+            throw new IllegalArgumentException("Falta el identificador de la operación");
+        }
+        java.util.UUID.fromString(carrito.getClaveOperacion());
+        if (operador != null) operador.exigirCancha(operador.getCanchaAsignada() == null ? null : operador.getCanchaAsignada().getId());
+        Venta anterior = ventaRepository.findByClaveOperacion(carrito.getClaveOperacion()).orElse(null);
+        if (anterior != null) {
+            if (operador != null && (anterior.getOperador() == null || !operador.getId().equals(anterior.getOperador().getId()))) {
+                throw new IllegalArgumentException("No se pudo finalizar esta operación. Actualiza el punto de venta.");
+            }
+            if (operador != null && anterior.getReserva() != null) operador.exigirCancha(anterior.getReserva().getCancha().getId());
+            return anterior;
+        }
+        if (carrito.getItems() == null || carrito.getItems().isEmpty() || carrito.getItems().size() > 100) {
+            throw new IllegalArgumentException("Agrega productos al carrito");
+        }
         Venta venta = new Venta();
+        venta.setOperador(operador);
+        venta.setClaveOperacion(carrito.getClaveOperacion());
         venta.setModalidad(Venta.ModalidadVenta.valueOf(carrito.getModalidad()));
-        venta.setFechaVenta(LocalDateTime.now());
+        venta.setFechaVenta(LocalDateTime.now(java.time.ZoneId.of("America/Lima")));
         
         if (venta.getModalidad() == Venta.ModalidadVenta.CARGADA_A_CANCHA) {
-            Reserva reserva = reservaRepository.findById(carrito.getReservaId())
+            if (carrito.getReservaId() == null) throw new IllegalArgumentException("Selecciona una reserva");
+            Reserva reserva = reservaRepository.bloquear(carrito.getReservaId())
                     .orElseThrow(() -> new RuntimeException("Reserva no encontrada"));
+            if (operador != null) operador.exigirCancha(reserva.getCancha().getId());
+            if (reserva.getFechaReserva().isBefore(java.time.LocalDate.now(java.time.ZoneId.of("America/Lima")))
+                || (reserva.getEstado() != Reserva.EstadoReserva.PENDIENTE && reserva.getEstado() != Reserva.EstadoReserva.CONFIRMADA)
+                || reserva.getVenceEn() != null || !reserva.isActiva() || reserva.isCobrada() || reserva.getAsistencia() == Reserva.Asistencia.NO_ASISTIO) {
+                throw new IllegalArgumentException("La reserva ya está cerrada, pagada o no está disponible para cargos");
+            }
             venta.setReserva(reserva);
             venta.setEstado(Venta.EstadoVenta.PENDIENTE_PAGO);
         } else {
             venta.setEstado(Venta.EstadoVenta.PAGADA);
+            if (operador != null || carrito.getMetodoCaja() != null) {
+                venta.setMetodoCaja(com.canchago.model.MetodoCaja.exigir(carrito.getMetodoCaja()));
+            }
+            venta.setFechaCobro(venta.getFechaVenta());
         }
 
         BigDecimal totalVenta = BigDecimal.ZERO;
 
         for (ItemCarritoDTO itemDTO : carrito.getItems()) {
+            if (itemDTO == null || itemDTO.getProductoId() == null || itemDTO.getCantidad() == null
+                    || itemDTO.getCantidad() <= 0 || itemDTO.getCantidad() > 999) {
+                throw new IllegalArgumentException("Cantidad de producto inválida");
+            }
             Producto producto = productoRepository.findById(itemDTO.getProductoId())
                     .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
 
-            if (producto.getStock() < itemDTO.getCantidad()) {
+            if (!Boolean.TRUE.equals(producto.getEstado()) || producto.getStock() < itemDTO.getCantidad()) {
                 throw new RuntimeException("Stock insuficiente para: " + producto.getNombre());
             }
 

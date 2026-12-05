@@ -27,15 +27,13 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             throw new UsernameNotFoundException("Usuario no encontrado con DNI o email: " + username);
         }
 
-        if (!usuario.getActivo()) {
+        if (!Boolean.TRUE.equals(usuario.getActivo())) {
             throw new UsernameNotFoundException("El usuario está desactivado");
         }
 
-        // Usamos {noop} porque las contraseñas no están encriptadas actualmente.
-        // En un paso posterior deberíamos encriptarlas con BCrypt.
         return User.builder()
                 .username(usuario.getDni())
-                .password("{noop}" + usuario.getPassword())
+                .password(usuario.getPassword())
                 .roles(usuario.getRol().name())
                 .build();
     }

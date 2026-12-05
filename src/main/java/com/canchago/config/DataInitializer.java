@@ -1,38 +1,31 @@
 package com.canchago.config;
 
-import org.springframework.boot.CommandLineRunner;
+import com.canchago.model.Usuario;
+import com.canchago.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import com.canchago.model.Usuario;
-import com.canchago.model.Usuario.RolUsuario;
-import com.canchago.repository.UsuarioRepository;
+import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
+@Profile("!demo")
 public class DataInitializer {
-
     @Bean
-    public CommandLineRunner initDatabase(UsuarioRepository usuarioRepository) {
+    ApplicationRunner initialAdmin(UsuarioRepository usuarios, PasswordEncoder passwords,
+                                  @Value("${CANCHAGO_ADMIN_PASSWORD:}") String password) {
         return args -> {
-            // Verificar si ya existe el admin por defecto
-            if (usuarioRepository.findByEmail("admin@sportreserve.com").isEmpty()) {
-                Usuario admin = new Usuario();
-                admin.setDni("00000000"); // DNI especial para admin
-                admin.setNombres("Administrador");
-                admin.setApellidos("Principal");
-                admin.setEmail("admin@sportreserve.com");
-                admin.setPassword("admin123"); // Contraseña sin encriptar
-                admin.setTelefono("999999999");
-                admin.setRol(RolUsuario.ADMIN);
-                admin.setActivo(true);
-                
-                usuarioRepository.save(admin);
-                System.out.println("=========================================");
-                System.out.println("✅ Administrador por defecto creado:");
-                System.out.println("DNI o Email: admin@sportreserve.com");
-                System.out.println("Contraseña: admin123");
-                System.out.println("=========================================");
-            }
+            if (password.isBlank() || usuarios.findByEmail("admin@canchago.local").isPresent()) return;
+            if (password.length() < 12) throw new IllegalArgumentException("La clave inicial debe tener 12 caracteres o más");
+            Usuario admin = new Usuario();
+            admin.setDni("00000000");
+            admin.setEmail("admin@canchago.local");
+            admin.setNombres("Administrador");
+            admin.setApellidos("CanchaGO");
+            admin.setRol(Usuario.RolUsuario.ADMIN);
+            admin.setPassword(passwords.encode(password));
+            usuarios.save(admin);
         };
     }
 }

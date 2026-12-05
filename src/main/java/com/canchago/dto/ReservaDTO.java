@@ -10,12 +10,15 @@ public class ReservaDTO {
     private Long canchaId;
     
     @NotNull(message = "La fecha es obligatoria")
+    @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE)
     private LocalDate fechaReserva;
     
     @NotNull(message = "La hora de inicio es obligatoria")
+    @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.TIME)
     private LocalTime horaInicio;
     
     @NotNull(message = "La hora de fin es obligatoria")
+    @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.TIME)
     private LocalTime horaFin;
     
     // Getters y Setters

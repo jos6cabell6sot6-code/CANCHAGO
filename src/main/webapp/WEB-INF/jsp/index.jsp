@@ -17,13 +17,11 @@
 
             <span class="hero-badge">
                 <i class="fas fa-circle"></i>
-                TODO EL PERÚ · CANCHAS DISPONIBLES
+                RESERVAS DE CANCHAS DEPORTIVAS
             </span>
 
             <h1>
-                Busca.<br>
-                <span class="highlight">Reserva.</span><br>
-                Juega.
+                Tu cancha.<br><span class="highlight">Tu horario.</span>
             </h1>
 
             <p>
@@ -41,30 +39,26 @@
                 </a>
 
                 <c:choose>
-                    <c:when test="${empty pageContext.request.userPrincipal}">
-                        <a href="${pageContext.request.contextPath}/registro"
-                           class="btn-secondary">
-                            <i class="fas fa-user-plus"></i>
-                            Registrarme
-                        </a>
+                    <c:when test="${pageContext.request.isUserInRole('CAJERO') or pageContext.request.isUserInRole('ADMIN')}">
+                        <a href="${pageContext.request.contextPath}/admin/agenda" class="btn-secondary">Agenda de canchas</a>
                     </c:when>
 
-                    <c:otherwise>
+                    <c:when test="${not empty pageContext.request.userPrincipal}">
                         <a href="${pageContext.request.contextPath}/mis-reservas"
                            class="btn-secondary">
                             <i class="fas fa-calendar-check"></i>
                             Mis reservas
                         </a>
-                    </c:otherwise>
+                    </c:when>
                 </c:choose>
 
             </div>
 
             <div class="hero-benefits">
                 <span><i class="fas fa-bolt"></i> Reserva fácil</span>
-                <span><i class="fas fa-credit-card"></i> Pagos seguros</span>
-                <span><i class="fas fa-qrcode"></i> Acceso QR</span>
-                <span><i class="fas fa-clock"></i> Disponible 24/7</span>
+                <span><i class="fas fa-wallet"></i> Consulta de tarifas</span>
+
+                <span><i class="fas fa-clock"></i> Horarios disponibles</span>
             </div>
 
         </div>
@@ -72,22 +66,22 @@
         <!-- ESTADÍSTICAS -->
         <div class="hero-stats">
 
-            <div class="stat">
+            <div class="stat cg-hero-step cg-hero-step-1">
                 <i class="fas fa-futbol"></i>
-                <h3>8+</h3>
-                <p>Canchas deportivas</p>
+                <h3>01</h3>
+                <p>Elige una cancha</p>
             </div>
 
-            <div class="stat">
+            <div class="stat cg-hero-step cg-hero-step-2">
                 <i class="fas fa-users"></i>
-                <h3>500+</h3>
-                <p>Jugadores</p>
+                <h3>02</h3>
+                <p>Consulta la disponibilidad</p>
             </div>
 
-            <div class="stat">
+            <div class="stat cg-hero-step cg-hero-step-3">
                 <i class="fas fa-calendar-check"></i>
-                <h3>1000+</h3>
-                <p>Reservas realizadas</p>
+                <h3>03</h3>
+                <p>Gestiona tu reserva</p>
             </div>
 
         </div>
@@ -98,6 +92,22 @@
     <!-- =====================================
          CANCHAS DESTACADAS
     ====================================== -->
+    <section class="section-card cg-deportes" aria-labelledby="deportes-titulo">
+        <div class="section-heading"><div><span class="section-label">EXPLORA POR DEPORTE</span>
+            <h2 id="deportes-titulo">¿Qué quieres jugar?</h2><p>Elige un deporte y mira sus canchas disponibles para consultar.</p></div></div>
+        <div class="cg-deportes-grid">
+            <a href="${pageContext.request.contextPath}/canchas?deporte=futbol">
+                <img src="${pageContext.request.contextPath}/img/canchas/futbol7.jpg" width="360" height="210" loading="lazy" alt="">
+                <span><strong>Fútbol</strong><small>Explorar canchas →</small></span></a>
+            <a href="${pageContext.request.contextPath}/canchas?deporte=voley">
+                <img src="${pageContext.request.contextPath}/img/canchas/voley.jpg" width="360" height="210" loading="lazy" alt="">
+                <span><strong>Vóley</strong><small>Explorar canchas →</small></span></a>
+            <a href="${pageContext.request.contextPath}/canchas?deporte=tenis">
+                <img src="${pageContext.request.contextPath}/img/canchas/tenis.jpg" width="360" height="210" loading="lazy" alt="">
+                <span><strong>Tenis</strong><small>Explorar canchas →</small></span></a>
+        </div>
+    </section>
+
     <section class="section-card cg-featured">
 
         <div class="section-heading">
@@ -154,9 +164,10 @@
                                 </p>
                             </div>
 
-                            <a href="${pageContext.request.contextPath}/reservas"
+                            <c:set var="esPersonal" value="${pageContext.request.isUserInRole('CAJERO') or pageContext.request.isUserInRole('ADMIN')}"/>
+                            <a href="${pageContext.request.contextPath}${esPersonal ? '/admin/agenda' : '/reservas'}?canchaId=${cancha.id}"
                                class="btn-reservar">
-                                Reservar
+                                ${esPersonal ? 'Ver agenda' : 'Reservar'}
                                 <i class="fas fa-arrow-right"></i>
                             </a>
 
@@ -169,10 +180,10 @@
             </c:forEach>
 
             <c:if test="${empty canchasDestacadas}">
-                <div class="empty-state">
-                    <i class="fas fa-futbol"></i>
-                    <h3>Próximamente nuevas canchas</h3>
-                    <p>Estamos preparando más espacios para ti.</p>
+                <div class="empty-state cg-catalogo-vacio">
+                    <img src="${pageContext.request.contextPath}/img/galeria/instalaciones.jpg" width="440" height="240" alt="" loading="lazy">
+                    <h3>Aún no hay canchas publicadas</h3>
+                    <p>Cuando haya canchas disponibles, podrás consultar aquí sus horarios y tarifas.</p>
                 </div>
             </c:if>
 
@@ -279,14 +290,14 @@
                     </div>
 
                     <p class="testimonio-texto">
-                        "${resena.comentario}"
+                        "<c:out value="${resena.comentario}" />"
                     </p>
 
                     <div class="testimonio-autor">
 
                         <i class="fas fa-user-circle"></i>
 
-                        <span>${resena.usuario.nombres}</span>
+                        <span><c:out value="${resena.usuario.nombres}" /></span>
 
                     </div>
 
@@ -338,6 +349,9 @@
                         <i class="fas fa-arrow-right"></i>
                     </a>
 
+                </c:when>
+                <c:when test="${pageContext.request.isUserInRole('CAJERO') or pageContext.request.isUserInRole('ADMIN')}">
+                    <a href="${pageContext.request.contextPath}/admin/agenda" class="btn-primary">Ver agenda de canchas</a>
                 </c:when>
 
                 <c:otherwise>

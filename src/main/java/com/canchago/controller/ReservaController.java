@@ -2,6 +2,7 @@
 package com.canchago.controller;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -21,6 +22,7 @@ import com.canchago.model.Sede;
 import com.canchago.service.CanchaService;
 import com.canchago.service.ReservaService;
 import com.canchago.service.SedeService;
+import com.canchago.service.AgendaCajaService;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -31,15 +33,17 @@ public class ReservaController {
     private final ReservaService reservaService;
     private final CanchaService canchaService;
     private final SedeService sedeService;
+    private final AgendaCajaService agenda;
 
     public ReservaController(
             ReservaService reservaService,
             CanchaService canchaService,
-            SedeService sedeService) {
+            SedeService sedeService, AgendaCajaService agenda) {
 
         this.reservaService = reservaService;
         this.canchaService = canchaService;
         this.sedeService = sedeService;
+        this.agenda = agenda;
     }
 
     // ==========================================
@@ -49,9 +53,14 @@ public class ReservaController {
     @GetMapping("/reservas")
     public String mostrarFormularioReserva(
             @RequestParam(required = false) Long sedeId,
+            @RequestParam(required = false) Long canchaId,
             Model model,
             HttpSession session) {
 
+        var canchaSolicitada = canchaId == null ? null : canchaService.buscarPorId(canchaId).orElse(null);
+        if (sedeId == null && canchaSolicitada != null && canchaSolicitada.getSede() != null) {
+            sedeId = canchaSolicitada.getSede().getId();
+        }
         // Cargar únicamente las sedes activas
         model.addAttribute(
                 "sedes",
@@ -95,14 +104,14 @@ public class ReservaController {
             }
         }
 
-        model.addAttribute(
-                "reservaDTO",
-                new ReservaDTO()
-        );
+        var formulario = model.asMap().get("reservaDTO") instanceof ReservaDTO anterior ? anterior : new ReservaDTO();
+        if (formulario.getCanchaId() == null && canchaSolicitada != null && canchaSolicitada.getSede() != null && sedeId != null
+                && sedeId.equals(canchaSolicitada.getSede().getId())) formulario.setCanchaId(canchaSolicitada.getId());
+        model.addAttribute("reservaDTO", formulario);
 
         model.addAttribute(
                 "fechaMinima",
-                LocalDate.now()
+                LocalDate.now(com.canchago.service.CobroService.LIMA)
         );
 
         return "reservas";
@@ -114,26 +123,27 @@ public class ReservaController {
 
     @GetMapping("/reservas/horarios")
     @ResponseBody
-    public List<HorarioReservado> consultarHorarios(
+    public List<FranjaCliente> consultarHorarios(
 
             @RequestParam Long canchaId,
 
             @RequestParam
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate fecha) {
-
-        return reservaService
-                .listarPorCanchaYFecha(canchaId, fecha)
-                .stream()
-                .filter(r ->
-                        r.getEstado() != Reserva.EstadoReserva.ANULADA
-                )
-                .map(r -> new HorarioReservado(
-                        r.getHoraInicio().toString(),
-                        r.getHoraFin().toString()
-                ))
-                .toList();
+            LocalDate fecha, @RequestParam(required = false) Long editarId, HttpSession sesion) {
+        if (editarId != null) reservaEditable(editarId, (Long) sesion.getAttribute("usuarioId"));
+        var minimo = Reserva.ahora().plusHours(6).truncatedTo(java.time.temporal.ChronoUnit.MINUTES).plusMinutes(1);
+        var formato = java.time.format.DateTimeFormatter.ofPattern("HH:mm");
+        return agenda.consultar(fecha, canchaId, editarId).stream().flatMap(j -> j.getFranjas().stream())
+                .map(f -> {
+                    boolean libre = "Libre".equals(f.getEstado());
+                    var inicio = fecha.atTime(f.getInicio());
+                    var fin = fecha.atTime(f.getFin());
+                    if (libre && !fin.isAfter(minimo)) return new FranjaCliente(f.getInicio().format(formato), f.getFin().format(formato), "Fuera de plazo web");
+                    return new FranjaCliente(libre && inicio.isBefore(minimo) ? minimo.toLocalTime().format(formato) : f.getInicio().format(formato),
+                            f.getFin().format(formato), f.getEstado());
+                }).toList();
     }
+    public record FranjaCliente(String inicio, String fin, String estado) {}
 
     // ==========================================
     // CREAR RESERVA
@@ -163,32 +173,77 @@ public class ReservaController {
 
         try {
 
-            reservaService.crearReserva(
+            var reserva = reservaService.crearReserva(
                     usuarioId,
                     reservaDTO
             );
 
             redirectAttributes.addFlashAttribute(
                     "success",
-                    "¡Reserva creada exitosamente!"
+                    "Turno bloqueado temporalmente. Queda confirmado al registrar el adelanto."
             );
 
-            return "redirect:/mis-reservas";
+            return "redirect:/pago/" + reserva.getId();
 
-        } catch (RuntimeException e) {
-
-            redirectAttributes.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
+        } catch (IllegalArgumentException | org.springframework.dao.ConcurrencyFailureException e) {
+            redirectAttributes.addFlashAttribute("error", e instanceof org.springframework.dao.ConcurrencyFailureException
+                    ? "El turno cambió mientras lo solicitabas. Consulta la disponibilidad e inténtalo de nuevo."
+                    : e.getMessage());
 
             redirectAttributes.addFlashAttribute(
                     "reservaDTO",
                     reservaDTO
             );
+            redirectAttributes.addAttribute("canchaId", reservaDTO.getCanchaId());
 
             return "redirect:/reservas";
         }
+    }
+
+    @GetMapping("/reservas/{id}/editar")
+    public String editar(@PathVariable Long id, @RequestParam(required = false) Long sedeId, HttpSession sesion, Model modelo) {
+        if (!(sesion.getAttribute("usuarioId") instanceof Long cliente)) return "redirect:/login";
+        var reserva = reservaEditable(id, cliente);
+        if (reserva.isConAbono() && reserva.getCancha().getSede() != null) sedeId = reserva.getCancha().getSede().getId();
+        mostrarFormularioReserva(sedeId, reserva.getCancha().getId(), modelo, sesion);
+        var formulario = (ReservaDTO) modelo.asMap().get("reservaDTO");
+        if (formulario.getFechaReserva() == null) {
+            formulario.setFechaReserva(reserva.getFechaReserva());
+            formulario.setHoraInicio(reserva.getHoraInicio());
+            formulario.setHoraFin(reserva.getHoraFin());
+        }
+        if (reserva.isConAbono()) {
+            modelo.addAttribute("canchas", List.of(reserva.getCancha()));
+            formulario.setCanchaId(reserva.getCancha().getId());
+        }
+        modelo.addAttribute("reservaEdicion", reserva);
+        return "reservas";
+    }
+
+    @PostMapping("/reservas/{id}/editar")
+    public String editar(@PathVariable Long id, @ModelAttribute ReservaDTO datos,
+            HttpSession sesion, RedirectAttributes flash) {
+        if (!(sesion.getAttribute("usuarioId") instanceof Long cliente)) return "redirect:/login";
+        reservaEditable(id, cliente);
+        try {
+            reservaService.modificarDeCliente(id, cliente, datos);
+            flash.addFlashAttribute("success", "Reserva reprogramada.");
+            return "redirect:/mis-reservas";
+        } catch (org.springframework.dao.ConcurrencyFailureException e) {
+            flash.addFlashAttribute("error", "La disponibilidad cambió. Inténtalo de nuevo.");
+        } catch (IllegalArgumentException e) {
+            flash.addFlashAttribute("error", e.getMessage());
+        }
+        flash.addFlashAttribute("reservaDTO", datos);
+        if (datos.getCanchaId() != null) canchaService.buscarPorId(datos.getCanchaId()).filter(c -> c.getSede() != null)
+                .ifPresent(c -> flash.addAttribute("sedeId", c.getSede().getId()));
+        return "redirect:/reservas/" + id + "/editar";
+    }
+
+    private Reserva reservaEditable(Long id, Long cliente) {
+        return reservaService.buscarPorId(id).filter(r -> cliente != null && !r.isPresencial()
+                && cliente.equals(r.getUsuario().getId()) && r.isCambiosCliente())
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND));
     }
 
     // ==========================================
@@ -209,7 +264,8 @@ public class ReservaController {
 
         model.addAttribute(
                 "reservas",
-                reservaService.listarPorUsuario(usuarioId)
+                reservaService.listarPorUsuario(usuarioId).stream().sorted(java.util.Comparator
+                    .comparing(Reserva::getFechaReserva).thenComparing(Reserva::getHoraInicio).reversed()).toList()
         );
 
         return "mis-reservas";
@@ -261,10 +317,5 @@ public class ReservaController {
     // ==========================================
     // RESPUESTA DE DISPONIBILIDAD
     // ==========================================
-
-    public record HorarioReservado(
-            String horaInicio,
-            String horaFin
-    ) {}
 
 }

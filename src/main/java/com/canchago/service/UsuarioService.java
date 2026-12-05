@@ -4,6 +4,7 @@ import com.canchago.dto.UsuarioDTO;
 import com.canchago.model.Usuario;
 import com.canchago.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,13 +12,25 @@ import java.util.Optional;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwords;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwords) {
         this.usuarioRepository = usuarioRepository;
+        this.passwords = passwords;
     }
 
     public List<Usuario> listarTodos() {
         return usuarioRepository.findAll();
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void eliminarSinHistorial(Long id) {
+        Usuario u = usuarioRepository.findById(id).orElseThrow();
+        if (u.getRol() == Usuario.RolUsuario.ADMIN || !u.getReservas().isEmpty() || !u.getResenas().isEmpty()) {
+            throw new IllegalArgumentException("La cuenta no puede eliminarse");
+        }
+        usuarioRepository.delete(u);
+        usuarioRepository.flush();
     }
 
     public Optional<Usuario> buscarPorId(Long id) {
@@ -47,7 +60,7 @@ public class UsuarioService {
         usuario.setApellidos(usuarioDTO.getApellidos().toUpperCase());
         usuario.setEmail(usuarioDTO.getEmail());
         usuario.setTelefono(usuarioDTO.getTelefono());
-        usuario.setPassword(usuarioDTO.getPassword());
+        usuario.setPassword(passwords.encode(usuarioDTO.getPassword()));
         if (usuarioDTO.getRol() != null && !usuarioDTO.getRol().isEmpty()) {
             try {
                 usuario.setRol(Usuario.RolUsuario.valueOf(usuarioDTO.getRol().toUpperCase()));
@@ -73,7 +86,7 @@ public class UsuarioService {
         usuario.setFechaNacimiento(usuarioActualizado.getFechaNacimiento());
 
         if (usuarioActualizado.getPassword() != null && !usuarioActualizado.getPassword().isEmpty()) {
-            usuario.setPassword(usuarioActualizado.getPassword());
+            usuario.setPassword(passwords.encode(usuarioActualizado.getPassword()));
         }
 
         return usuarioRepository.save(usuario);
