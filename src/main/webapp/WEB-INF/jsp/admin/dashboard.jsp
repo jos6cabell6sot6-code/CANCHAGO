@@ -25,12 +25,12 @@
           href="${pageContext.request.contextPath}/css/styles.css">
 
     <!-- CSS DEL DASHBOARD -->
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/admin/dashboard.css">
 
+
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
 </head>
 
-<body class="admin-body">
+<body class="admin-body cg-admin">
 
 <div class="admin-container">
 
@@ -38,124 +38,7 @@
          MENÚ LATERAL ADMINISTRATIVO
     ========================================== -->
 
-    <aside class="admin-sidebar">
-
-        <!-- LOGOTIPO -->
-
-        <div class="sidebar-header">
-
-            <i class="fas fa-futbol"></i>
-
-            <h3>Cancha<span>GO</span></h3>
-
-            <p>Panel Administrativo</p>
-
-        </div>
-
-        <!-- NAVEGACIÓN -->
-
-        <nav class="sidebar-nav">
-
-            <ul>
-
-                <!-- DASHBOARD -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/dashboard"
-                       class="active">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                <!-- USUARIOS -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/usuarios">
-                        <i class="fas fa-users"></i>
-                        <span>Usuarios</span>
-                    </a>
-                </li>
-
-                <!-- CANCHAS -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas">
-                        <i class="fas fa-futbol"></i>
-                        <span>Canchas</span>
-                    </a>
-                </li>
-
-                <!-- SEDES -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/sedes"
-                       class="menu-sedes">
-                        <i class="fas fa-building"></i>
-                        <span>Sedes</span>
-                    </a>
-                </li>
-
-                <!-- RESERVAS -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/reservas">
-                        <i class="fas fa-calendar-check"></i>
-                        <span>Reservas</span>
-                    </a>
-                </li>
-
-                <!-- HORARIOS -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/horarios"
-                       class="menu-horarios">
-                        <i class="fas fa-clock"></i>
-                        <span>Gestión de Horarios</span>
-                    </a>
-                </li>
-
-                <!-- EVENTOS -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/eventos">
-                        <i class="fas fa-calendar-alt"></i>
-                        <span>Eventos</span>
-                    </a>
-                </li>
-
-                <!-- INSERTAR CANCHA -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas/nueva">
-                        <i class="fas fa-plus-circle"></i>
-                        <span>Insertar Cancha</span>
-                    </a>
-                </li>
-
-                <!-- INSERTAR USUARIO -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/registro">
-                        <i class="fas fa-user-plus"></i>
-                        <span>Insertar Usuario</span>
-                    </a>
-                </li>
-
-                <!-- CERRAR SESIÓN -->
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/logout">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Cerrar Sesión</span>
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-    </aside>
+    <jsp:include page="../includes/admin-nav.jsp" />
 
 
     <!-- =========================================
@@ -167,11 +50,13 @@
         <!-- ENCABEZADO -->
 
         <header class="admin-header">
+            <div><span class="cg-admin-kicker">PANEL DE ADMINISTRACIÓN</span>
 
             <h1>
                 <i class="fas fa-tachometer-alt"></i>
-                Dashboard
+                Resumen operativo
             </h1>
+            <p class="cg-admin-description">Consulta la operación del sistema y entra a los módulos de gestión.</p></div>
 
             <div class="admin-user">
 
@@ -190,6 +75,12 @@
              ESTADÍSTICAS GENERALES
         ====================================== -->
 
+        <section class="cg-caja-kpis" aria-label="Caja">
+        <div><span>Cobrado hoy</span><strong>S/ ${caja.cobrado}</strong><small>Reservas S/ ${caja.reservasCobradas} · ventas S/ ${caja.ventasCobradas}</small></div>
+        <div><span>Pendiente de cobro</span><strong>S/ ${caja.pendiente}</strong><small>Reservas S/ ${caja.reservasPendientes} · ventas S/ ${caja.ventasPendientes}</small></div>
+        <div><span>Cobros de turnos anulados o sin asistencia</span><strong>S/ ${caja.importesAnuladosOInasistencias}</strong><small>Se muestran aparte de los ingresos operativos.</small></div>
+        <div><span>Movimientos por fecha</span><a class="cg-v2-button" href="${pageContext.request.contextPath}/admin/ventas">Ver ventas y caja</a></div>
+        </section>
         <section class="stats-grid">
 
             <!-- USUARIOS -->
@@ -366,7 +257,8 @@
 
         </section>
 
-    </main>
+        <jsp:include page="../includes/footer-content.jsp" />
+</main>
 
 </div>
 

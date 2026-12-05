@@ -22,118 +22,20 @@
           href="${pageContext.request.contextPath}/css/styles.css">
 
     <!-- Estilos compartidos del administrador -->
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/admin/dashboard.css">
+
 
     <!-- Estilos exclusivos de Gestión de Canchas -->
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin/canchas.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
 </head>
 
-<body class="admin-body">
+<body class="admin-body cg-admin">
 
 <div class="admin-container">
 
     <!-- BARRA LATERAL -->
-    <aside class="admin-sidebar">
-
-        <div class="sidebar-header">
-            <i class="fas fa-futbol"></i>
-            <h3>Cancha<span>GO</span></h3>
-            <p>Panel Administrativo</p>
-        </div>
-
-        <nav class="sidebar-nav">
-            <ul>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/dashboard">
-                        <i class="fas fa-gauge-high"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/usuarios">
-                        <i class="fas fa-users"></i>
-                        <span>Usuarios</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas" class="active">
-                        <i class="fas fa-futbol"></i>
-                        <span>Canchas</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/sedes">
-                        <i class="fas fa-building"></i>
-                        <span>Sedes</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/reservas">
-                        <i class="fas fa-calendar-check"></i>
-                        <span>Reservas</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/horarios">
-                        <i class="fas fa-clock"></i>
-                        <span>Gestión de Horarios</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/eventos">
-                        <i class="fas fa-calendar-days"></i>
-                        <span>Eventos</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/pos">
-                        <i class="fas fa-cash-register"></i>
-                        <span>Punto de Venta (POS)</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/productos">
-                        <i class="fas fa-box"></i>
-                        <span>Inventario</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas/nueva">
-                        <i class="fas fa-circle-plus"></i>
-                        <span>Insertar Cancha</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/registro">
-                        <i class="fas fa-user-plus"></i>
-                        <span>Insertar Usuario</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/logout">
-                        <i class="fas fa-right-from-bracket"></i>
-                        <span>Cerrar Sesión</span>
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
-
-    </aside>
+    <jsp:include page="../includes/admin-nav.jsp" />
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="admin-main canchas-page">
@@ -162,6 +64,7 @@
             <div>
                 <h2>Mis canchas deportivas</h2>
                 <p>Administra las canchas disponibles en CanchaGO.</p>
+                <a class="cg-v2-button cg-v2-secondary" href="${pageContext.request.contextPath}/admin/agenda/canchas">Ver estado de ocupación</a>
             </div>
 
             <div class="canchas-heading-icon">
@@ -303,7 +206,8 @@
 
         </div>
 
-    </main>
+        <jsp:include page="../includes/footer-content.jsp" />
+</main>
 
 </div>
 

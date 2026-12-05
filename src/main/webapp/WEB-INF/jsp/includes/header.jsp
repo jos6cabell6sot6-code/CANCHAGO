@@ -17,9 +17,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <link rel="stylesheet" href="<%=contextPath%>/css/styles.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
+    <script defer src="${pageContext.request.contextPath}/js/nav-v2.js"></script>
 </head>
 
-<body>
+<body class="${pageContext.request.userPrincipal == null ? 'cg-guest' : 'cg-client'}">
 
 <!-- CABECERA PRINCIPAL CANCHAGO -->
 <header class="main-header cg-header">
@@ -39,7 +41,13 @@
 
         </a>
 
-        <div class="cg-header-social">
+        <c:if test="${empty pageContext.request.userPrincipal}">
+            <div class="cg-accesos">
+                <a class="cg-v2-button cg-entry" href="<%=contextPath%>/login">Iniciar sesión</a>
+                <a class="cg-v2-button cg-acceso-registro" href="<%=contextPath%>/registro">Registrarse</a>
+            </div>
+        </c:if>
+        <div class="cg-header-social ${empty pageContext.request.userPrincipal ? 'cg-hide-social' : ''}">
             <i class="fas fa-futbol"></i>
             <span>Tu espacio para disfrutar el deporte</span>
         </div>
@@ -49,7 +57,7 @@
 </header>
 
 <!-- NAVEGACIÓN PRINCIPAL -->
-<nav class="main-nav cg-navbar">
+<nav class="main-nav cg-navbar" data-cg-nav aria-label="Navegación principal">
 
     <div class="cg-navbar-container">
 
@@ -115,6 +123,12 @@
             <c:choose>
 
                 <c:when test="${pageContext.request.userPrincipal != null}">
+                    <c:choose>
+                        <c:when test="${pageContext.request.isUserInRole('CAJERO') or pageContext.request.isUserInRole('ADMIN')}">
+                            <li><a href="<%=contextPath%>/admin/agenda"><i class="fas fa-calendar-alt"></i> Agenda de canchas</a></li>
+                        </c:when>
+                        <c:otherwise>
+                    <li class="cg-reserve-item"><a href="<%=contextPath%>/reservas"><i class="fas fa-calendar-plus"></i> Reservar</a></li>
 
                     <li>
                         <a href="<%=contextPath%>/mis-reservas">
@@ -122,6 +136,8 @@
                             Mis Reservas
                         </a>
                     </li>
+                        </c:otherwise>
+                    </c:choose>
 
                     <li>
                         <a href="<%=contextPath%>/perfil">
@@ -134,11 +150,15 @@
                         <li>
                             <a href="<%=contextPath%>/admin/dashboard">
                                 <i class="fas fa-user-cog"></i>
-                                Administración
+                                Volver a Administración
                             </a>
                         </li>
                     </c:if>
 
+                    <c:if test="${pageContext.request.isUserInRole('CAJERO')}">
+                        <li class="cg-nav-caja"><a href="<%=contextPath%>/admin/mi-turno">
+                            <i class="fas fa-cash-register" aria-hidden="true"></i> Volver a caja</a></li>
+                    </c:if>
                     <li>
                         <a href="<%=contextPath%>/logout">
                             <i class="fas fa-sign-out-alt"></i>
@@ -148,22 +168,6 @@
 
                 </c:when>
 
-                <c:otherwise>
-
-                    <li class="cg-login-item">
-                        <a href="<%=contextPath%>/login">
-                            Iniciar sesión
-                        </a>
-                    </li>
-
-                    <li class="cg-register-item">
-                        <a href="<%=contextPath%>/registro">
-                            Registrarse
-                        </a>
-                    </li>
-
-                </c:otherwise>
-
             </c:choose>
 
         </ul>
@@ -171,6 +175,15 @@
     </div>
 
 </nav>
+<c:if test="${pageContext.request.userPrincipal != null}">
+    <div class="cg-client-bar">
+        <c:choose><c:when test="${pageContext.request.isUserInRole('ADMIN')}">Sesión de administración</c:when>
+        <c:when test="${pageContext.request.isUserInRole('CAJERO')}">
+            <span>Sesión de caja · Reservas presenciales</span>
+        </c:when>
+        <c:otherwise>Mi cuenta · Consulta disponibilidad y gestiona tus reservas</c:otherwise></c:choose>
+    </div>
+</c:if>
 
 <!-- MENÚ RESPONSIVE -->
 <script>

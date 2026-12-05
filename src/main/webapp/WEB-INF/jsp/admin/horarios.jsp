@@ -2,12 +2,18 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
-<jsp:include page="../includes/header.jsp" />
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horarios | CanchaGO</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/horarios.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
+</head><body class="admin-body cg-admin"><div class="admin-container">
+<jsp:include page="../includes/admin-nav.jsp" />
 
-<link rel="stylesheet"
-      href="${pageContext.request.contextPath}/css/admin/horarios.css">
-
-<main class="horarios-page">
+<main class="admin-main horarios-page">
 
     <section class="horarios-container">
 
@@ -326,9 +332,10 @@
 
     </section>
 
+    <jsp:include page="../includes/footer-content.jsp" />
 </main>
 
-<jsp:include page="../includes/footer.jsp" />
+</div></body></html>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {

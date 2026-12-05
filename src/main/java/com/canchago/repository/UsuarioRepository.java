@@ -12,4 +12,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     Optional<Usuario> findByDniOrEmail(String dni, String email);
     boolean existsByDni(String dni);
     boolean existsByEmail(String email);
+    java.util.List<Usuario> findByRolOrderByNombresAsc(Usuario.RolUsuario rol);
 }

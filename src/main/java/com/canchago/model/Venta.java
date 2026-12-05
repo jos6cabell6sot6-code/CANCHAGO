@@ -7,15 +7,49 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "ventas")
+@Table(name = "ventas", indexes = {
+    @Index(name = "ix_venta_fecha", columnList = "fecha_venta"),
+    @Index(name = "ix_venta_estado_cobro", columnList = "estado,fecha_cobro")
+})
 public class Venta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "fecha_venta", nullable = false)
     private LocalDateTime fechaVenta = LocalDateTime.now();
+
+    @Column(name = "fecha_cobro")
+    private LocalDateTime fechaCobro;
+
+    @Column(name = "clave_operacion", length = 36, unique = true)
+    private String claveOperacion;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "pago_id")
+    private Pago pago;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "operador_id")
+    private Usuario operador;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "metodo_caja", length = 20)
+    private MetodoCaja metodoCaja;
+
+    public MetodoCaja getMetodoCaja() { return metodoCaja; }
+    public void setMetodoCaja(MetodoCaja metodoCaja) { this.metodoCaja = metodoCaja; }
+
+    public Usuario getOperador() { return operador; }
+    public void setOperador(Usuario operador) { this.operador = operador; }
+
+    public LocalDateTime getFechaCobro() { return fechaCobro; }
+    public void setFechaCobro(LocalDateTime fechaCobro) { this.fechaCobro = fechaCobro; }
+    public String getClaveOperacion() { return claveOperacion; }
+    public void setClaveOperacion(String claveOperacion) { this.claveOperacion = claveOperacion; }
+    public Pago getPago() { return pago; }
+    public void setPago(Pago pago) { this.pago = pago; }
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal total;

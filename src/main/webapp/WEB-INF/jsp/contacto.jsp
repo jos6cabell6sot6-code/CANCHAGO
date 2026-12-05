@@ -250,15 +250,11 @@
 
             <div class="mapa">
 
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-77.016667!3d-12.083333"
-                    width="100%"
-                    height="400"
-                    style="border:0;"
-                    allowfullscreen=""
-                    loading="lazy">
-
-                </iframe>
+                <div class="cg-location">
+                    <strong>CanchaGO Norte · sede de demostración</strong>
+                    <address>Av. Los Encuentros 120, Lima, Perú</address>
+                    <p>Dirección ficticia para probar la aplicación. No corresponde a un local abierto al público.</p>
+                </div>
 
             </div>
 

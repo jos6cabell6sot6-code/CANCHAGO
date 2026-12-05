@@ -37,6 +37,10 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RolUsuario rol = RolUsuario.CLIENTE;
+
+    @ManyToOne
+    @JoinColumn(name = "cancha_asignada_id")
+    private Cancha canchaAsignada;
     
     private Boolean activo = true;
     
@@ -71,6 +75,17 @@ public class Usuario {
     public void setPassword(String password) { this.password = password; }
     public RolUsuario getRol() { return rol; }
     public void setRol(RolUsuario rol) { this.rol = rol; }
+    public Cancha getCanchaAsignada() { return canchaAsignada; }
+    public void setCanchaAsignada(Cancha canchaAsignada) { this.canchaAsignada = canchaAsignada; }
+    public boolean puedeOperarCancha(Long canchaId) {
+        return Boolean.TRUE.equals(activo) && (rol == RolUsuario.ADMIN || rol == RolUsuario.CAJERO
+                && canchaAsignada != null && canchaId != null && canchaId.equals(canchaAsignada.getId()));
+    }
+    public void exigirCancha(Long canchaId) {
+        if (!puedeOperarCancha(canchaId)) {
+            throw new IllegalArgumentException("Esta operación no corresponde a tu cancha asignada. Consulta con Administración.");
+        }
+    }
     public Boolean getActivo() { return activo; }
     public void setActivo(Boolean activo) { this.activo = activo; }
     public LocalDateTime getFechaRegistro() { return fechaRegistro; }

@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CANCHA LA 10 - Punto de Venta</title>
+    <title>CanchaGO - Punto de Venta</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
@@ -16,731 +16,24 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
-    <style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/vistas/admin-pos-1.css">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #f4f5f7;
-            color: #222;
-        }
-
-        /* =========================
-           CONTENEDOR PRINCIPAL
-        ========================= */
-
-        .admin-container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* =========================
-           SIDEBAR
-        ========================= */
-
-        .admin-sidebar {
-            width: 280px;
-            background: #171717;
-            color: white;
-            min-height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .sidebar-header {
-            text-align: center;
-            padding: 32px 20px;
-            border-bottom: 1px solid #303030;
-        }
-
-        .logo-circle {
-            width: 58px;
-            height: 58px;
-            margin: auto;
-            background: #ff1f3d;
-            border-radius: 50%;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            color: white;
-            font-size: 25px;
-
-            margin-bottom: 15px;
-        }
-
-        .sidebar-header h3 {
-            font-size: 22px;
-            font-weight: 800;
-            margin-bottom: 5px;
-        }
-
-        .sidebar-header h3 span {
-            color: #ff1f3d;
-        }
-
-        .sidebar-header p {
-            color: #b5b5b5;
-            font-size: 13px;
-        }
-
-        /* MENU */
-
-        .sidebar-nav {
-            padding-top: 20px;
-        }
-
-        .sidebar-nav ul {
-            list-style: none;
-        }
-
-        .sidebar-nav li {
-            margin-bottom: 5px;
-        }
-
-        .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            padding: 15px 25px;
-
-            color: #e5e5e5;
-            text-decoration: none;
-
-            font-size: 14px;
-            font-weight: 600;
-
-            transition: 0.3s;
-            margin: 0 10px;
-            border-radius: 12px;
-        }
-
-        .sidebar-nav a i {
-            width: 20px;
-            text-align: center;
-        }
-
-        .sidebar-nav a:hover {
-            background: #262626;
-        }
-
-        .sidebar-nav a.active {
-            background: #ff1f3d;
-            color: white;
-        }
-
-        .logout {
-            margin-top: 25px;
-        }
-
-        .logout a {
-            color: #ff4c62;
-        }
-
-        /* =========================
-           CONTENIDO PRINCIPAL
-        ========================= */
-
-        .admin-main {
-            margin-left: 280px;
-            width: calc(100% - 280px);
-            padding: 35px 45px;
-        }
-
-        /* HEADER */
-
-        .admin-header {
-            margin-bottom: 30px;
-        }
-
-        .admin-header h1 {
-            font-size: 28px;
-            font-weight: 800;
-
-            display: flex;
-            align-items: center;
-            gap: 12px;
-
-            border-bottom: 1px solid #e2e2e2;
-            padding-bottom: 22px;
-        }
-
-        .admin-header h1 i {
-            color: #ff1f3d;
-        }
-
-        /* =========================
-           POS GRID
-        ========================= */
-
-        .pos-container {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 25px;
-        }
-
-        /* =========================
-           PRODUCTOS
-        ========================= */
-
-        .productos-panel {
-            background: white;
-            border-radius: 20px;
-            padding: 25px;
-
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-
-        .panel-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            font-size: 17px;
-            font-weight: 700;
-
-            margin-bottom: 22px;
-        }
-
-        .panel-title i {
-            color: #ff1f3d;
-        }
-
-        .grid-productos {
-            display: grid;
-
-            grid-template-columns:
-                repeat(auto-fill, minmax(170px, 1fr));
-
-            gap: 18px;
-        }
-
-        .producto-card {
-
-            background: #fff;
-            border: 1px solid #ececec;
-
-            border-radius: 15px;
-
-            padding: 20px;
-
-            cursor: pointer;
-
-            transition: 0.3s;
-
-            text-align: center;
-        }
-
-        .producto-card:hover {
-
-            transform: translateY(-5px);
-
-            border-color: #ff1f3d;
-
-            box-shadow:
-                0 10px 25px rgba(255,31,61,0.12);
-        }
-
-        .producto-icon {
-
-            width: 55px;
-            height: 55px;
-
-            background: #fff0f2;
-
-            border-radius: 15px;
-
-            margin: 0 auto 15px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            color: #ff1f3d;
-
-            font-size: 22px;
-        }
-
-        .producto-card h4 {
-
-            font-size: 14px;
-
-            margin-bottom: 8px;
-
-            font-weight: 700;
-        }
-
-        .producto-precio {
-
-            font-size: 17px;
-
-            font-weight: 800;
-
-            color: #ff1f3d;
-
-            margin-bottom: 5px;
-        }
-
-        .producto-stock {
-
-            font-size: 12px;
-
-            color: #777;
-        }
-
-        /* =========================
-           CARRITO
-        ========================= */
-
-        .carrito-panel {
-
-            background: white;
-
-            border-radius: 20px;
-
-            padding: 25px;
-
-            box-shadow:
-                0 10px 30px rgba(0,0,0,0.05);
-
-            display: flex;
-
-            flex-direction: column;
-
-            min-height: 650px;
-        }
-
-        .carrito-header {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            padding-bottom: 18px;
-
-            border-bottom: 1px solid #eee;
-        }
-
-        .carrito-header h2 {
-
-            font-size: 18px;
-
-            display: flex;
-
-            gap: 10px;
-
-            align-items: center;
-        }
-
-        .carrito-header i {
-
-            color: #ff1f3d;
-        }
-
-        .carrito-items {
-
-            flex: 1;
-
-            margin: 20px 0;
-
-            overflow-y: auto;
-
-            max-height: 320px;
-        }
-
-        /* ITEM */
-
-        .cart-item {
-
-            background: #fafafa;
-
-            border-radius: 12px;
-
-            padding: 12px;
-
-            margin-bottom: 12px;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-        .cart-item-info {
-
-            flex: 1;
-        }
-
-        .cart-item-name {
-
-            font-size: 13px;
-
-            font-weight: 700;
-        }
-
-        .cart-item-price {
-
-            font-size: 12px;
-
-            color: #777;
-
-            margin-top: 3px;
-        }
-
-        .cart-item-actions {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-        }
-
-        .cart-item-actions span {
-
-            font-weight: 700;
-
-            min-width: 20px;
-
-            text-align: center;
-        }
-
-        /* BOTONES */
-
-        .btn {
-
-            border: none;
-
-            width: 28px;
-
-            height: 28px;
-
-            border-radius: 7px;
-
-            cursor: pointer;
-
-            font-weight: 700;
-
-            transition: 0.2s;
-        }
-
-        .btn:hover {
-
-            transform: scale(1.08);
-        }
-
-        .btn-plus {
-
-            background: #e8fff1;
-
-            color: #10a34a;
-        }
-
-        .btn-minus {
-
-            background: #fff5e5;
-
-            color: #f39c12;
-        }
-
-        .btn-remove {
-
-            background: #fff0f2;
-
-            color: #ff1f3d;
-        }
-
-        /* =========================
-           CHECKOUT
-        ========================= */
-
-        .checkout-section {
-
-            border-top: 1px solid #eee;
-
-            padding-top: 20px;
-        }
-
-        .total-row {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            margin-bottom: 20px;
-
-            padding: 15px;
-
-            background: #fff0f2;
-
-            border-radius: 12px;
-        }
-
-        .total-row span:first-child {
-
-            font-size: 15px;
-
-            font-weight: 600;
-        }
-
-        #cartTotal {
-
-            font-size: 23px;
-
-            font-weight: 800;
-
-            color: #ff1f3d;
-        }
-
-        /* FORMULARIOS */
-
-        .form-group {
-
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-
-            display: block;
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            margin-bottom: 7px;
-        }
-
-        .form-group select {
-
-            width: 100%;
-
-            padding: 12px 15px;
-
-            border-radius: 10px;
-
-            border: 1px solid #ddd;
-
-            font-family: 'Poppins';
-
-            outline: none;
-
-            background: white;
-        }
-
-        .form-group select:focus {
-
-            border-color: #ff1f3d;
-        }
-
-        /* BOTON PROCESAR */
-
-        .btn-checkout {
-
-            width: 100%;
-
-            padding: 15px;
-
-            border: none;
-
-            border-radius: 10px;
-
-            background: #16a34a;
-
-            color: white;
-
-            font-family: 'Poppins';
-
-            font-size: 14px;
-
-            font-weight: 700;
-
-            cursor: pointer;
-
-            transition: 0.3s;
-        }
-
-        .btn-checkout:hover {
-
-            background: #138a3e;
-
-            transform: translateY(-2px);
-        }
-
-        /* CARRITO VACIO */
-
-        .empty-cart {
-
-            text-align: center;
-
-            color: #aaa;
-
-            padding: 50px 10px;
-        }
-
-        .empty-cart i {
-
-            font-size: 40px;
-
-            margin-bottom: 15px;
-
-            color: #ddd;
-        }
-
-        /* RESPONSIVE */
-
-        @media(max-width: 1100px) {
-
-            .pos-container {
-
-                grid-template-columns: 1fr;
-            }
-
-            .carrito-panel {
-
-                min-height: auto;
-            }
-        }
-
-        @media(max-width: 768px) {
-
-            .admin-sidebar {
-
-                width: 80px;
-            }
-
-            .sidebar-header h3,
-            .sidebar-header p,
-            .sidebar-nav span {
-
-                display: none;
-            }
-
-            .admin-main {
-
-                margin-left: 80px;
-
-                width: calc(100% - 80px);
-
-                padding: 25px 20px;
-            }
-
-            .grid-productos {
-
-                grid-template-columns:
-                    repeat(auto-fill, minmax(140px, 1fr));
-            }
-        }
-
-    </style>
-
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/canchago-ui.css">
 </head>
 
-<body>
+<body class="admin-body cg-admin">
 
 <div class="admin-container">
 
     <!-- ================= SIDEBAR ================= -->
 
-    <aside class="admin-sidebar">
-
-        <div class="sidebar-header">
-
-            <div class="logo-circle">
-                <i class="fas fa-futbol"></i>
-            </div>
-
-            <h3>CANCHA <span>LA 10</span></h3>
-
-            <p>Panel Administrador</p>
-
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <ul>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/dashboard">
-                        <i class="fas fa-chart-pie"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/usuarios">
-                        <i class="fas fa-users"></i>
-                        <span>Usuarios</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/canchas">
-                        <i class="fas fa-futbol"></i>
-                        <span>Canchas</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/reservas">
-                        <i class="fas fa-calendar-check"></i>
-                        <span>Reservas</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/eventos">
-                        <i class="fas fa-calendar-alt"></i>
-                        <span>Eventos</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/pos"
-                       class="active">
-                        <i class="fas fa-cash-register"></i>
-                        <span>Punto de Venta</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="${pageContext.request.contextPath}/admin/productos">
-                        <i class="fas fa-box"></i>
-                        <span>Inventario</span>
-                    </a>
-                </li>
-
-                <li class="logout">
-                    <a href="${pageContext.request.contextPath}/logout">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Cerrar Sesión</span>
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-    </aside>
+    <jsp:include page="../includes/admin-nav.jsp" />
 
 
     <!-- ================= CONTENIDO ================= -->
 
     <main class="admin-main">
+        <c:if test="${sinAsignacion}"><p class="cg-caja-aviso is-warning" role="alert">No tienes una cancha asignada. Solicita la asignación a Administración antes de registrar ventas.</p></c:if>
 
         <div class="admin-header">
 
@@ -772,8 +65,11 @@
 
                     <c:forEach var="p" items="${productos}">
 
-                        <div class="producto-card"
-                             onclick="agregarAlCarrito(${p.id}, '${p.nombre}', ${p.precio}, ${p.stock})">
+                        <div class="producto-card" role="button" tabindex="0"
+                             data-id="${p.id}" data-nombre="<c:out value='${p.nombre}'/>"
+                             data-precio="${p.precio}" data-stock="${p.stock}"
+                             onclick="productoClick(this)"
+                             onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); productoClick(this); }">
 
                             <div class="producto-icon">
 
@@ -781,7 +77,7 @@
 
                             </div>
 
-                            <h4>${p.nombre}</h4>
+                            <h4><c:out value="${p.nombre}"/></h4>
 
                             <p class="producto-precio">
                                 S/ ${p.precio}
@@ -883,6 +179,14 @@
                     </div>
 
 
+                    <div class="form-group" id="metodoCajaGroup">
+                        <label for="metodoCajaSelect">Medio de pago de la venta directa</label>
+                        <select id="metodoCajaSelect" onchange="operacion = null">
+                            <option value="">Selecciona un medio</option>
+                            <option value="EFECTIVO">Efectivo</option><option value="YAPE_PLIN">Yape / Plin</option>
+                            <option value="TRANSFERENCIA">Transferencia</option><option value="TARJETA">Tarjeta</option>
+                        </select>
+                    </div>
                     <!-- RESERVA -->
 
                     <div class="form-group"
@@ -898,7 +202,7 @@
                         </label>
 
 
-                        <select id="reservaSelect">
+                        <select id="reservaSelect" onchange="operacion = null">
 
                             <option value="">
 
@@ -913,7 +217,7 @@
 
                                     Cancha ${r.cancha.nombre}
                                     -
-                                    ${r.usuario.nombreCompleto}
+                                    <c:out value="${r.nombreCliente}"/>
                                     (${r.horaInicio})
 
                                 </option>
@@ -945,7 +249,8 @@
 
         </div>
 
-    </main>
+        <jsp:include page="../includes/footer-content.jsp" />
+</main>
 
 </div>
 
@@ -955,9 +260,23 @@
 <script>
 
     let carrito = {};
+    let operacion = null;
+    let enviando = false;
+    function productoClick(elemento) {
+        const p = elemento.dataset;
+        agregarAlCarrito(Number(p.id), p.nombre, Number(p.precio), Number(p.stock));
+    }
+
+    function textoSeguro(texto) {
+        const nodo = document.createElement('span');
+        nodo.textContent = texto;
+        return nodo.innerHTML;
+    }
 
 
     function agregarAlCarrito(id, nombre, precio, maxStock) {
+        if (enviando) return;
+        operacion = null;
 
         if (carrito[id]) {
 
@@ -999,6 +318,8 @@
 
 
     function modificarCantidad(id, delta) {
+        if (enviando) return;
+        operacion = null;
 
         if (carrito[id]) {
 
@@ -1031,6 +352,8 @@
 
 
     function eliminarItem(id) {
+        if (enviando) return;
+        operacion = null;
 
         delete carrito[id];
 
@@ -1089,7 +412,7 @@
 
                         <div class="cart-item-name">
 
-                            \${item.nombre}
+                            \${textoSeguro(item.nombre)}
 
                         </div>
 
@@ -1156,6 +479,7 @@
 
 
     function toggleReservaSelect() {
+        operacion = null;
 
         const modalidad =
             document.getElementById(
@@ -1170,11 +494,13 @@
             modalidad === 'CARGADA_A_CANCHA'
                 ? 'block'
                 : 'none';
+        document.getElementById('metodoCajaGroup').hidden = modalidad !== 'DIRECTA';
 
     }
 
 
     function procesarCheckout() {
+        if (enviando) return;
 
         const items =
             Object.values(carrito)
@@ -1223,9 +549,18 @@
         }
 
 
+        const metodoCaja = document.getElementById('metodoCajaSelect').value;
+        if (modalidad === 'DIRECTA' && !metodoCaja) {
+            alert('Selecciona el medio de pago de la venta directa');
+            return;
+        }
+        if (!operacion) operacion = crypto.randomUUID();
+        enviando = true;
         const payload = {
+            claveOperacion: operacion,
 
             modalidad: modalidad,
+            metodoCaja: modalidad === 'DIRECTA' ? metodoCaja : null,
 
             reservaId:
 
@@ -1248,8 +583,8 @@
 
                 headers: {
 
-                    'Content-Type':
-                        'application/json'
+                    'Content-Type': 'application/json',
+                    '${_csrf.headerName}': '${_csrf.token}'
 
                 },
 
@@ -1269,12 +604,12 @@
                     '¡Venta procesada con éxito!'
                 );
 
-                window.location.reload();
+                window.location.assign('${pageContext.request.contextPath}/admin/ventas');
 
             } else {
 
                 alert(
-                    'Error: ' + data.message
+                    'Error: ' + (data.message || 'no se pudo registrar')
                 );
 
             }
@@ -1289,7 +624,7 @@
                 'Error de conexión al procesar la venta'
             );
 
-        });
+        }).finally(() => { enviando = false; });
 
     }
 

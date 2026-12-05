@@ -72,11 +72,9 @@ public class AuthController {
 
         try {
 
-            // Registrar usuario
-            usuarioService.registrarUsuario(usuarioDTO);
-
-            // Obtener rol del usuario
             String rol = (String) session.getAttribute("usuarioRol");
+            if (!"ADMIN".equals(rol)) usuarioDTO.setRol("CLIENTE");
+            usuarioService.registrarUsuario(usuarioDTO);
 
 
             // Si el usuario es administrador
@@ -93,7 +91,7 @@ public class AuthController {
 
                 redirectAttributes.addFlashAttribute(
                         "success",
-                        "Registro exitoso en CANCHA LA 10. Ahora puedes iniciar sesión."
+                        "Tu cuenta de CanchaGO está lista. Ya puedes iniciar sesión."
                 );
 
                 return "redirect:/login";
