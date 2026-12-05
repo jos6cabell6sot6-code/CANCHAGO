@@ -1,4 +1,4 @@
-# CanchaGO 2.6 · Proyecto final
+# CanchaGO · Proyecto final
 
 Guía de instalación local en Windows para demostrar reservas de canchas, adelantos, cobro de saldos y cierre de caja.
 
